@@ -1,0 +1,48 @@
+<div class="modal-overlay">
+
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-verificacao"
+  >
+
+    <h2 id="titulo-verificacao">
+      Verifique seu e-mail
+    </h2>
+
+    <p>
+      Digite o código enviado para seu e-mail.
+    </p>
+
+    <label for="codigo">Código de verificação</label>
+
+    <input
+      type="text"
+      id="codigo"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      maxlength="6"
+      [formControl]="codigo"
+      placeholder="000000"
+    >
+
+    @if (codigo.touched && codigo.hasError('required')){
+      <span class="erro">Informe o código de verificação.</span>
+    }
+
+    @if (codigo.touched && codigo.hasError('pattern')){
+      <span class="erro">O código deve conter 6 números.</span>
+    }
+
+    <div class="acoes">
+      <button type="button" (click)="fechar.emit()">
+        Cancelar
+      </button>
+
+      <button type="button" (click)="verificarCodigo()">
+        Verificar código
+      </button>
+    </div>
+  </div>
+</div>

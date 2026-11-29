@@ -7,16 +7,18 @@ import { cnpjFormatoValidacao } from '../../shared/validators/cnpj/cnpj-formato.
 import { cpfFormatoValidacao } from '../../shared/validators/cpf/cpf-formato.validator';
 import { cepValidacaoFormato } from '../../shared/validators/cep-formato.validator';
 import { CepService, Endereco } from '../../core/services/cep.service';
+import { ModalConfimacaoEmail } from '../../shared/components/confirmacao-de-email.modal/confirmacao-de-email.modal';
 import { startWith } from 'rxjs';
 
 @Component({
   selector: 'app-cadastro',
-  imports: [FormsModule, ReactiveFormsModule, CampoDeSenha],
+  imports: [FormsModule, ReactiveFormsModule, CampoDeSenha, ModalConfimacaoEmail],
   templateUrl: './cadastro.html',
   styleUrl: './cadastro.css',
 })
 export class Cadastro {
   etapaAtual = 1;
+  modalEmailAberto = false;
 
   proximaEtapa(){ 
     const etapas = [
@@ -35,7 +37,10 @@ export class Cadastro {
 
     if (this.etapaAtual < 3){
       this.etapaAtual = this.etapaAtual + 1;
+    } else {
+      this.modalEmailAberto = true;
     }
+    
   }
 
   voltarEtapa(){

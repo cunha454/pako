@@ -287,6 +287,11 @@
         </div>
     }
     
+    @if (modalEmailAberto) {
+        <app-confirmacao-de-email
+        (fechar)="modalEmailAberto = false"/>
+    }
+
     <div class="btn-navegacao">
         <button type="button" (click)="voltarEtapa()" [disabled]="etapaAtual === 1">Voltar</button>
         <button type="submit" (click)="proximaEtapa()">Avançar</button>
