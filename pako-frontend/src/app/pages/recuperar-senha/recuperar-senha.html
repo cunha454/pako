@@ -1,7 +1,7 @@
 <form class="recuperar-senha-form" [formGroup]="recuperarSenhaForm">
     <h2>Recuperar Senha</h2>
     @if (!emailVerificacao){
-        <label for="email">Email</label>
+        <label for="email">Email <span class="obrigatorio">*</span></label>
         <input
             type="email"
             id="email"
@@ -9,16 +9,17 @@
 
         @if (recuperarSenhaForm.controls.email.hasError('email')
         && recuperarSenhaForm.controls.email.touched) {
-            <span>Email inválido</span>
+            <span class="mensagem-erro">Email inválido</span>
         }
 
         @if (recuperarSenhaForm.controls.email.hasError('required')
         && recuperarSenhaForm.controls.email.touched) {
-            <span>Email necessário</span>
+            <span class="mensagem-erro">Email necessário</span>
         }
 
         <button
             type="submit"
+            class="btn-primario"
             [disabled]="recuperarSenhaForm.controls.email.invalid"
             (click)="verificacaoSimuladaEmail()">
             Recuperar Senha
@@ -26,7 +27,7 @@
 
     } @else {
 
-        <label for="senha">Senha</label>
+        <label for="senha">Senha <span class="obrigatorio">*</span></label>
 
         <app-campo-de-senha
             [controle]="recuperarSenhaForm.controls.senha" />
@@ -34,32 +35,32 @@
         @if (recuperarSenhaForm.controls.senha.dirty) {
 
             @if (recuperarSenhaForm.controls.senha.hasError('minimoCaracteres')) {
-                <span>A senha deve conter pelo menos 8 caracteres</span>
+                <span class="mensagem-erro">A senha deve conter pelo menos 8 caracteres</span>
             }
 
             @if (recuperarSenhaForm.controls.senha.hasError('letraMaiuscula')) {
-                <span>A senha deve conter pelo menos 1 letra maiúscula</span>
+                <span class="mensagem-erro">A senha deve conter pelo menos 1 letra maiúscula</span>
             }
 
             @if (recuperarSenhaForm.controls.senha.hasError('letraMinuscula')) {
-                <span>A senha deve conter pelo menos 1 letra minúscula</span>
+                <span class="mensagem-erro">A senha deve conter pelo menos 1 letra minúscula</span>
             }
 
             @if (recuperarSenhaForm.controls.senha.hasError('numero')) {
-                <span>A senha deve conter pelo menos 1 número</span>
+                <span class="mensagem-erro">A senha deve conter pelo menos 1 número</span>
             }
 
             @if (recuperarSenhaForm.controls.senha.hasError('simbolos')) {
-                <span>A senha deve conter pelo menos 1 caractere especial</span>
+                <span class="mensagem-erro">A senha deve conter pelo menos 1 caractere especial</span>
             }
         }
 
         @if (recuperarSenhaForm.controls.senha.hasError('required')
         && recuperarSenhaForm.controls.senha.touched) {
-            <span>Senha necessária</span>
+            <span class="mensagem-erro">Senha necessária</span>
         }
 
-        <label for="confirmar-senha">Confirmar Senha</label>
+        <label for="confirmar-senha">Confirmar Senha <span class="obrigatorio">*</span></label>
 
         <input
             type="password"
@@ -69,16 +70,17 @@
         @if (recuperarSenhaForm.hasError('senhaNaoCompativel')
         && recuperarSenhaForm.controls.confirmarSenha.dirty
         && recuperarSenhaForm.controls.confirmarSenha.value) {
-            <span>As senhas digitadas não são idênticas</span>
+            <span class="mensagem-erro">As senhas digitadas não são idênticas</span>
         }
 
         @if (recuperarSenhaForm.controls.confirmarSenha.hasError('required')
         && recuperarSenhaForm.controls.confirmarSenha.touched) {
-            <span>Confirmação de senha necessária</span>
+            <span class="mensagem-erro">Confirmação de senha necessária</span>
         }
 
         <button
             type="submit"
+            class="btn-primario"
             [disabled]="recuperarSenhaForm.controls.confirmarSenha.invalid">
             Confirmar Senha
         </button>

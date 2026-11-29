@@ -1,6 +1,10 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
 .btn-senha{
     background-color: transparent;
-    color: var(--cor-primaria);
     border: 0;
     cursor: pointer;
     padding: 8px;

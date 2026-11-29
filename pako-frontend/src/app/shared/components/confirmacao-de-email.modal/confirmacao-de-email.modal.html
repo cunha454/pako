@@ -12,7 +12,7 @@
     </h2>
 
     <p>
-      Digite o código enviado para seu e-mail.
+      Digite o código de 6 dígitos enviado para seu e-mail.
     </p>
 
     <label for="codigo">Código de verificação</label>
@@ -28,19 +28,19 @@
     >
 
     @if (codigo.touched && codigo.hasError('required')){
-      <span class="erro">Informe o código de verificação.</span>
+      <span class="mensagem-erro">Informe o código de verificação.</span>
     }
 
     @if (codigo.touched && codigo.hasError('pattern')){
-      <span class="erro">O código deve conter 6 números.</span>
+      <span class="mensagem-erro">O código deve conter 6 números.</span>
     }
 
     <div class="acoes">
-      <button type="button" (click)="fechar.emit()">
+      <button type="button" class="btn-secundario" (click)="fechar.emit()">
         Cancelar
       </button>
 
-      <button type="button" (click)="verificarCodigo()">
+      <button type="button" class="btn-primario" (click)="verificarCodigo()">
         Verificar código
       </button>
     </div>

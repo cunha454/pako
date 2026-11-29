@@ -1,23 +1,25 @@
 <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
-    <label for="user">Email</label>
-    <div class="input-container">
+    <label for="user">Email <span class="obrigatorio">*</span></label>
+    <div class="campo-formulario">
         <input type="email" id="user" formControlName="email">
     </div>
     @if (loginForm.controls.email.touched){
         @if (loginForm.controls.email.hasError('required')){
-            <span>Informe seu e-mail</span>
+            <span class="mensagem-erro">Informe seu e-mail</span>
         } @else if (loginForm.controls.email.hasError('email')) {
-            <span>Email inválido</span>
+            <span class="mensagem-erro">Email inválido</span>
         }
     }
-    <label for="senha">Senha</label>
-    <app-campo-de-senha [controle]="loginForm.controls.senha"/>
-    @if (loginForm.controls.senha.invalid && loginForm.controls.senha.touched){
-        <span>Informe sua senha</span>
-    }
-    <button type="submit" class="btn-primary">Entrar</button>
+    <div class="campo-senha">
+        <label for="senha">Senha <span class="obrigatorio">*</span></label>
+        <app-campo-de-senha [controle]="loginForm.controls.senha"/>
+        @if (loginForm.controls.senha.invalid && loginForm.controls.senha.touched){
+            <span class="mensagem-erro">Informe sua senha</span>
+        }
+    </div>
+    <button type="submit" class="btn-primario">Entrar</button>
     @if (mostrarAviso){
-        <span>O acesso estará disponível após a integração do sistema.</span>
+        <span class="mensagem-erro">O acesso estará disponível após a integração do sistema.</span>
     }
 </form>
 <div class="links">

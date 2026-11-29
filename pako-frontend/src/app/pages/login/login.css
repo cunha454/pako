@@ -7,18 +7,6 @@
     box-sizing: border-box;
 }
 
-.input-container {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-}
-
-.input-container input {
-    flex: 1;
-    min-width: 0;
-}
-
 .links{
     display: flex;
     flex-direction: column;
@@ -30,3 +18,11 @@
 .links a{
     color: var(--cor-primaria);
 }
+
+.campo-senha {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+

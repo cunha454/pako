@@ -8,6 +8,13 @@
     class="btn-senha" 
     (click)="alterarSenha()" 
     type="button">
-        {{senhaVisivel  ? 'Ocultar' : 'Mostrar'}}
+        <img
+            [src]="senhaVisivel
+                ? '/icons/campo-de-senha/esconder-senha.svg'
+                : '/icons/campo-de-senha/ver-senha.svg'"
+            width="20"
+            height="20"
+            alt=""
+        >
     </button>
 </div>

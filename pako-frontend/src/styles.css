@@ -6,7 +6,17 @@
     --raio-padrao: 6px;
 }
 
-.btn-primary{
+body{
+    margin: 0;
+    background-color: var(--cor-fundo);
+    font-family: Inter, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.btn-primario{
     background-color: var(--cor-primaria);
     color: #fff;
     border: none;
@@ -15,9 +25,34 @@
     cursor: pointer;
 }
 
-.btn-primary:focus-visible{
-    outline: 2px solid var(--cor-primaria);
-    outline-offset: 3px;
+.btn-primario:hover:not(:disabled){
+    background-color: #216747;
+    transition: ease;
+    transform: translateY(-2px);
+}
+
+.btn-primario:disabled{
+    opacity: 0.5;
+    cursor: default;
+}
+
+.btn-secundario{
+    background-color: transparent;
+    color: var(--cor-primaria);
+    border: 1px solid var(--cor-primaria);
+    border-radius: var(--raio-padrao);
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secundario:hover:not(:disabled){
+    background-color: #EAF2ED;
+}
+
+.btn-secundario:disabled{
+    opacity: 0.5;
+    cursor: default;
 }
 
 .painel{
@@ -27,13 +62,42 @@
     padding: 20px;
 }
 
-body{
-    margin: 0;
-    background-color: var(--cor-fundo);
-    font-family: Inter, Arial, sans-serif;
+.mensagem-erro{
+    display: block;
+    color: #C62828;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.4;
 }
 
-* {
-    box-sizing: border-box;
+.obrigatorio{
+    color: #C62828;
+}
+
+.campo-formulario{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+input, select, textarea{
+    padding: 10px 12px;
+    border: 1px solid #D1D9D3;
+    border-radius: var(--raio-padrao);
+    background-color: white;
+    transition: border-color 0.2s ease;
+}
+
+input::placeholder, textarea::placeholder{
+    color: #929B95;
+}
+
+input:hover, select:hover, textarea:hover{
+    border-color: #9BAFA2;
+}
+
+input:focus, select:focus, textarea:focus{
+    outline: none;
+    border-color: var(--cor-primaria);
 }
 
