@@ -59,12 +59,12 @@ export const routes: Routes = [
             {
                 path: 'cadastro',
                 component: Cadastro
+            },
+            {
+                path: 'recuperar-senha',
+                component: RecuperarSenha
             }
         ]
-    },
-    {
-        path: 'recuperar-senha',
-        component: RecuperarSenha
     },
     {
         path: '**',
