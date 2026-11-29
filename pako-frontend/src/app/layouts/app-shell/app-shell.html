@@ -9,42 +9,43 @@
             class="botao-recolher"
             (click)="alternarRecolhimento()"
             [attr.aria-label]="menuRecolhido() ? 'Expandir menu' : 'Recolher menu'">
-                {{ menuRecolhido() ? '→ ' : '←' }}
+                <span class="icone"><img  [src]="menuRecolhido()
+                        ? '/icons/sidebar/seta-direita.svg' : '/icons/sidebar/seta-esquerda.svg'"></span>       
             </button>
             <button type="button" class="botao-menu" aria-label="Fechar menu" (click)="alternarMenu()">
-                ✕
+                <span class="icone"><img src="/icons/sidebar/x.svg"></span>
             </button>
         </div>
         <nav aria-label="Menu principal">
             <a (click)="fecharMenu()" routerLink="/dashboard" routerLinkActive="active">
-                <span class="icone">▦</span>
+                <span class="icone"><img src="/icons/sidebar/dashboard.svg"></span>
                 <span class="texto-link">Dashboard</span>
             </a>
             <a (click)="fecharMenu()" routerLink="/nova-encomenda" routerLinkActive="active">
-                <span class="icone">▦</span>
+                <span class="icone"><img src="/icons/sidebar/nova-encomenda.svg"></span>
                 <span class="texto-link">Nova encomenda</span>
             </a>
             <a (click)="fecharMenu()" routerLink="/simular-frete" routerLinkActive="active">
-                <span class="icone">▦</span>
+                <span class="icone"><img src="/icons/sidebar/simular-frete.svg"></span>
                 <span class="texto-link">Simular frete</span>
             </a>
             <a (click)="fecharMenu()" routerLink="/entregas-agendadas" routerLinkActive="active">
-                <span class="icone">▦</span>
+                <span class="icone"><img src="/icons/sidebar/entregas-agendadas.svg"></span>
                 <span class="texto-link">Entregas Agendadas</span>
             </a>
             <a (click)="fecharMenu()" routerLink="/entregas-concluidas" routerLinkActive="active">
-                <span class="icone">▦</span>
+                <span class="icone"><img src="/icons/sidebar/entregas-concluidas.svg"></span>
                 <span class="texto-link">Entregas concluídas</span>
             </a>   
             <a (click)="fecharMenu()" routerLink="/perfil" routerLinkActive="active">
-                <span class="icone">▦</span>
+                <span class="icone"><img src="/icons/sidebar/perfil.svg"></span>
                 <span class="texto-link">Perfil</span>
             </a>
         </nav>
     </aside>
     <main>
         <button type="button" class="botao-menu" aria-label="Abrir menu" (click)="alternarMenu()">
-            ☰
+            <span class="icone"><img src="/icons/sidebar/menu.svg"></span>
         </button>
         <router-outlet />
     </main>
