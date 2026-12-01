@@ -1,1 +1,107 @@
-<p>nova-encomenda works!</p>
+<form [formGroup]="novaEncomendaForm">
+    <div class="nova-encomenda-form">
+        <h2>Criar Encomenda</h2>
+        <div>
+            <div class="campo-formulario">
+                <label for="altura">Altura (cm) <span class="obrigatorio">*</span></label>
+                <input 
+                type="number"
+                id="altura"
+                placeholder="20"
+                formControlName="altura">
+            </div>
+
+            <div class="campo-formulario">
+                <label for="largura">Largura (cm) <span class="obrigatorio">*</span></label>
+                <input 
+                type="number"
+                id="largura"
+                placeholder="17"
+                formControlName="largura">
+            </div>
+        </div>
+        
+        <div>
+            <div class="campo-formulario">
+                <label for="comprimento">Comprimento (cm) <span class="obrigatorio">*</span></label>
+                <input 
+                type="number"
+                id="comprimento"
+                placeholder="12,5"
+                formControlName="comprimento">
+            </div>
+
+            <div class="campo-formulario">
+                <label for="peso">Peso (kg) <span class="obrigatorio">*</span></label>
+                <input 
+                type="number"
+                id="peso"
+                placeholder="1,75"
+                formControlName="peso">
+            </div>
+        </div>
+
+        <div>
+            @if (novaEncomendaForm.controls.altura.touched 
+            && novaEncomendaForm.controls.altura.hasError('required')){
+                <span class="mensagem-erro">Altura necessária</span>
+            }
+            @if (novaEncomendaForm.controls.altura.touched 
+            && novaEncomendaForm.controls.altura.hasError('min')){
+                <span class="mensagem-erro">Altura inválida</span>
+            }
+
+            @if (novaEncomendaForm.controls.largura.touched 
+            && novaEncomendaForm.controls.largura.hasError('required')){
+                <span class="mensagem-erro">Largura necessária</span>
+            }
+            @if (novaEncomendaForm.controls.largura.touched 
+            && novaEncomendaForm.controls.largura.hasError('min')){
+                <span class="mensagem-erro">Largura inválida</span>
+            }
+
+            @if (novaEncomendaForm.controls.comprimento.touched 
+            && novaEncomendaForm.controls.comprimento.hasError('required')){
+                <span class="mensagem-erro">Comprimento necessário</span>
+            }
+            @if (novaEncomendaForm.controls.comprimento.touched 
+            && novaEncomendaForm.controls.comprimento.hasError('min')){
+                <span class="mensagem-erro">Comprimento inválido</span>
+            }
+
+            @if (novaEncomendaForm.controls.peso.touched 
+            && novaEncomendaForm.controls.peso.hasError('required')){
+                <span class="mensagem-erro">Peso necessário</span>
+            }
+            @if (novaEncomendaForm.controls.peso.touched 
+            && novaEncomendaForm.controls.peso.hasError('min    ')){
+                <span class="mensagem-erro">Peso inválido</span>
+            }
+        </div>
+
+        <div class="adicionais">
+            <label>
+                <input type="checkbox" id="pacote-fragil" formControlName="fragil">
+                Frágil
+            </label>
+
+            <label>
+                <input type="checkbox" id="pacote-horizontal" formControlName="posicaoVertical  ">
+                Manter na posição vertical
+            </label>
+
+            <label>
+                <input type="checkbox" id="perecivel" formControlName="perecivel">
+                Perecível
+            </label>
+        </div>
+        
+        <button type="button" class="btn-primario" [disabled]="novaEncomendaForm.invalid" (click)="abrirLinkDeCompartilhamento()">Criar</button>
+    </div>
+
+    @if (modalLink) {
+        <app-link-de-compartilhamento
+        (fechar)="modalLink = false" />
+    }
+
+</form>

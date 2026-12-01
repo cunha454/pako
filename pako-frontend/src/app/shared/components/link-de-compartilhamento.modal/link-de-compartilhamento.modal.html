@@ -1,0 +1,47 @@
+<div class="modal-overlay">
+
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-compartilhamento"
+  >
+
+    <h2 id="titulo-compartilhamento">
+      Link de compartilhamento
+    </h2>
+
+    <p>
+      Compartilhe o link com seu cliente para que ele
+      possa agendar o recebimento da encomenda.
+    </p>
+
+    <label for="link">Link de compartilhamento</label>
+
+    <input
+      type="text"
+      id="link"
+      placeholder="Link da encomenda"
+      readonly
+    >
+
+    <div class="acoes">
+
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="fechar.emit()"
+        (click)="redirecionar()">
+        Fechar
+      </button>
+
+      <button
+        type="button"
+        class="btn-primario"
+        (click)="copiarLink()">
+        Copiar link
+      </button>
+
+    </div>
+  </div>
+</div>

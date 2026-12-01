@@ -1,0 +1,66 @@
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h2{
+    text-align: center;
+}
+
+.nova-encomenda-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 450px;
+    box-sizing: border-box;
+}
+
+.nova-encomenda-form > div:not(.adicionais) {
+    display: flex;
+    gap: 16px;
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.adicionais {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+}
+
+.adicionais label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.adicionais input {
+    margin: 0;
+}
+
+.btn-primario {
+    align-self: flex-end;
+}
+
+@media (max-width: 480px) {
+    .nova-encomenda-form {
+        padding: 16px;
+    }
+
+    .nova-encomenda-form > div:not(.adicionais) {
+        flex-direction: column;
+    }
+}
