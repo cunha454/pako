@@ -9,7 +9,7 @@
 body{
     margin: 0;
     background-color: var(--cor-fundo);
-    font-family: Inter, Arial, sans-serif;
+    font-family: 'Inter', Arial, sans-serif;
 }
 
 * {

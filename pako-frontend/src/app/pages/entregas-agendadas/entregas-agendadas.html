@@ -1,1 +1,92 @@
-<p>entregas-agendadas works!</p>
+<form class="filtros" [formGroup]="entregasAgendadasForm">
+    <div class="linha-primaria">
+        <input
+            type="text"
+            formControlName="codigoOuCliente"
+            placeholder="Código ou nome do cliente">
+
+        <button
+            type="button"
+            class="btn-secundario"
+            (click)="limparTexto()">
+            <span class="icone"><img src="/icons/sidebar/x.svg"></span>
+        </button>
+
+        <button
+            type="button"
+            class="btn-secundario"
+            (click)="limparFiltros()">
+            Limpar filtros
+        </button>
+    </div>
+
+    <div class="linha-secundaria">
+        <select id="status" formControlName="status">
+            <option value="">Todos os status</option>
+            <option value="cliente">Aguardando cliente</option>
+            <option value="coleta">Aguardando coleta</option>
+            <option value="transporte">Em transporte</option>
+        </select>
+
+        <select id="ordenacao" formControlName="ordenacao">
+            <option value="coleta-mais-proxima">Coleta mais próxima</option>
+            <option value="coleta-mais-distante">Coleta mais distante</option>
+            <option value="recebimento-mais-proximo">Recebimento mais próximo</option>
+            <option value="recebimento-mais-distante">Recebimento mais distante</option>
+            <option value="pedido-mais-recente">Pedido mais recente</option>
+            <option value="pedido-mais-antigo">Pedido mais antigo</option>
+            <option value="cliente-a-z">Cliente (A-Z)</option>
+            <option value="cliente-z-a">Cliente (Z-A)</option>
+        </select>
+    </div>
+
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Pedido</th>
+            <th>Cliente</th>
+            <th>Status</th>
+            <th>Recebimento</th>
+            <th>Coleta prevista</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>0001</td>
+            <td>—</td>
+            <td>
+                <span class="status status-cliente">
+                    Aguardando cliente
+                </span>
+            </td>
+            <td>—</td>
+            <td>—</td>
+        </tr>
+
+        <tr>
+            <td>0002</td>
+            <td>Maria Oliveira</td>
+            <td>
+                <span class="status status-coleta">
+                    Aguardando coleta
+                </span>
+            </td>
+            <td>05/12/2026 às 14:00</td>
+            <td>05/12/2026 às 13:30</td>
+        </tr>
+
+        <tr>
+            <td>0003</td>
+            <td>Pedro Santos</td>
+            <td>
+                <span class="status status-transporte">
+                    Em transporte
+                </span>
+            </td>
+            <td>04/12/2026 às 16:00</td>
+            <td>04/12/2026 às 15:30</td>
+        </tr>
+    </tbody>
+</table>
