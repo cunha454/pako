@@ -1,116 +1,197 @@
 <form [formGroup]="simularFreteForm">
     <div class="simular-frete-form">
-        <h2>Simular Frete</h2>
-        <div>
-            <div class="campo-formulario">
-                <label for="altura">Altura (cm) <span class="obrigatorio">*</span></label>
-                <input 
-                type="number"
-                id="altura"
-                placeholder="20"
-                formControlName="altura">
-            </div>
 
-            <div class="campo-formulario">
-                <label for="largura">Largura (cm) <span class="obrigatorio">*</span></label>
-                <input 
-                type="number"
-                id="largura"
-                placeholder="17"
-                formControlName="largura">
-            </div>
-        </div>
-        
-        <div>
-            <div class="campo-formulario">
-                <label for="comprimento">Comprimento (cm) <span class="obrigatorio">*</span></label>
-                <input 
-                type="number"
-                id="comprimento"
-                placeholder="12,5"
-                formControlName="comprimento">
-            </div>
-
-            <div class="campo-formulario">
-                <label for="peso">Peso (kg) <span class="obrigatorio">*</span></label>
-                <input 
-                type="number"
-                id="peso"
-                placeholder="1,75"
-                formControlName="peso">
-            </div>
+        <div class="cabecalho-formulario">
+            <h2>Simular Frete</h2>
+            <p>Calcule o custo de envio da sua encomenda.</p>
         </div>
 
-        <div>
-            <div class="campo-formulario">
-                <label for="cep-destinatario">CEP do destinatário <span class="obrigatorio">*</span></label>
-                <input type="text"
-                id="cep-destinatario"
-                placeholder="89010-000"
-                formControlName="cepDestinatario">
+        <div class="secao-formulario">
+            <div class="titulo-secao">
+                <h3>Dimensões do pacote</h3>
+                <p>Informe as medidas e o peso da encomenda.</p>
             </div>
-            
-            <div class="btns">
-                <button type="button" class="btn-secundario" (click)="limparFormulario()"><img src="/icons/lixeira.svg"></button>
-                <button type="button" class="btn-primario" [disabled]="simularFreteForm.invalid" (click)="consultarValorEPrazo()">Consultar</button>
+
+            <div class="dimensoes">
+                <div class="campo-formulario">
+                    <label for="altura">
+                        Altura <span class="obrigatorio">*</span>
+                    </label>
+
+                    <div class="campo-medida">
+                        <input
+                            type="number"
+                            id="altura"
+                            placeholder="20"
+                            step="any"
+                            formControlName="altura">
+                        <span>cm</span>
+                    </div>
+
+                    @if (simularFreteForm.controls.altura.touched
+                    && simularFreteForm.controls.altura.hasError('required')){
+                        <span class="mensagem-erro">Altura necessária</span>
+                    }
+
+                    @if (simularFreteForm.controls.altura.touched
+                    && simularFreteForm.controls.altura.hasError('min')){
+                        <span class="mensagem-erro">Altura inválida</span>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="largura">
+                        Largura <span class="obrigatorio">*</span>
+                    </label>
+
+                    <div class="campo-medida">
+                        <input
+                            type="number"
+                            id="largura"
+                            placeholder="17"
+                            step="any"
+                            formControlName="largura">
+                        <span>cm</span>
+                    </div>
+
+                    @if (simularFreteForm.controls.largura.touched
+                    && simularFreteForm.controls.largura.hasError('required')){
+                        <span class="mensagem-erro">Largura necessária</span>
+                    }
+
+                    @if (simularFreteForm.controls.largura.touched
+                    && simularFreteForm.controls.largura.hasError('min')){
+                        <span class="mensagem-erro">Largura inválida</span>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="comprimento">
+                        Comprimento <span class="obrigatorio">*</span>
+                    </label>
+
+                    <div class="campo-medida">
+                        <input
+                            type="number"
+                            id="comprimento"
+                            placeholder="12,5"
+                            step="any"
+                            formControlName="comprimento">
+                        <span>cm</span>
+                    </div>
+
+                    @if (simularFreteForm.controls.comprimento.touched
+                    && simularFreteForm.controls.comprimento.hasError('required')){
+                        <span class="mensagem-erro">Comprimento necessário</span>
+                    }
+
+                    @if (simularFreteForm.controls.comprimento.touched
+                    && simularFreteForm.controls.comprimento.hasError('min')){
+                        <span class="mensagem-erro">Comprimento inválido</span>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="peso">
+                        Peso <span class="obrigatorio">*</span>
+                    </label>
+
+                    <div class="campo-medida">
+                        <input
+                            type="number"
+                            id="peso"
+                            placeholder="1,75"
+                            step="any"
+                            formControlName="peso">
+                        <span>kg</span>
+                    </div>
+
+                    @if (simularFreteForm.controls.peso.touched
+                    && simularFreteForm.controls.peso.hasError('required')){
+                        <span class="mensagem-erro">Peso necessário</span>
+                    }
+
+                    @if (simularFreteForm.controls.peso.touched
+                    && simularFreteForm.controls.peso.hasError('min')){
+                        <span class="mensagem-erro">Peso inválido</span>
+                    }
+                </div>
             </div>
-            
         </div>
 
-        <div class="mensagens-validacao">
-            @if (simularFreteForm.controls.altura.touched 
-            && simularFreteForm.controls.altura.hasError('required')){
-                <span class="mensagem-erro">Altura necessária</span>
-            }
-            @if (simularFreteForm.controls.altura.touched 
-            && simularFreteForm.controls.altura.hasError('min')){
-                <span class="mensagem-erro">Altura inválida</span>
-            }
+        <hr class="divisor">
 
-            @if (simularFreteForm.controls.largura.touched 
-            && simularFreteForm.controls.largura.hasError('required')){
-                <span class="mensagem-erro">Largura necessária</span>
-            }
-            @if (simularFreteForm.controls.largura.touched 
-            && simularFreteForm.controls.largura.hasError('min')){
-                <span class="mensagem-erro">Largura inválida</span>
-            }
+        <div class="secao-formulario">
+            <div class="titulo-secao">
+                <h3>Destino da encomenda</h3>
+                <p>Informe o CEP do destinatário.</p>
+            </div>
 
-            @if (simularFreteForm.controls.comprimento.touched 
-            && simularFreteForm.controls.comprimento.hasError('required')){
-                <span class="mensagem-erro">Comprimento necessário</span>
-            }
-            @if (simularFreteForm.controls.comprimento.touched 
-            && simularFreteForm.controls.comprimento.hasError('min')){
-                <span class="mensagem-erro">Comprimento inválido</span>
-            }
+            <div class="campo-formulario">
+                <label for="cep-destinatario">
+                    CEP do destinatário <span class="obrigatorio">*</span>
+                </label>
 
-            @if (simularFreteForm.controls.peso.touched 
-            && simularFreteForm.controls.peso.hasError('required')){
-                <span class="mensagem-erro">Peso necessário</span>
-            }
-            @if (simularFreteForm.controls.peso.touched 
-            && simularFreteForm.controls.peso.hasError('min')){
-                <span class="mensagem-erro">Peso inválido</span>
-            }
+                <input
+                    type="text"
+                    id="cep-destinatario"
+                    placeholder="89010-000"
+                    maxlength="9"
+                    inputmode="numeric"
+                    formControlName="cepDestinatario">
 
-            @if (simularFreteForm.controls.cepDestinatario.touched 
-            && simularFreteForm.controls.cepDestinatario.hasError('required')){
-                <span class="mensagem-erro">CEP necessário</span>
-            }
+                @if (simularFreteForm.controls.cepDestinatario.touched
+                && simularFreteForm.controls.cepDestinatario.hasError('required')){
+                    <span class="mensagem-erro">CEP necessário</span>
+                }
 
-            @if (simularFreteForm.controls.cepDestinatario.touched 
-            && simularFreteForm.controls.cepDestinatario.hasError('cepInvalido')){
-                <span class="mensagem-erro">CEP inválido</span>
-            }
+                @if (simularFreteForm.controls.cepDestinatario.touched
+                && simularFreteForm.controls.cepDestinatario.hasError('cepInvalido')){
+                    <span class="mensagem-erro">CEP inválido</span>
+                }
+            </div>
+        </div>
+
+        <div class="btns">
+            <button
+                type="button"
+                class="btn-secundario"
+                (click)="limparFormulario()">
+                Limpar
+            </button>
+
+            <button
+                type="button"
+                class="btn-primario"
+                [disabled]="simularFreteForm.invalid"
+                (click)="consultarValorEPrazo()">
+
+                Consultar frete
+
+                <img src="/icons/seta-direita.svg" alt="">
+            </button>
         </div>
 
         @if (painelResultado){
-            <div class="painel-resultado">
-                <p>Valor Estimado (R$): XX,XX</p>
-                <p>Prazo Estimado (horas): X,XX</p>
+            <div class="painel painel-resultado">
+                <div class="titulo-secao">
+                    <h3>Resultado da simulação</h3>
+                    <p>Estimativa de custo e prazo para o envio.</p>
+                </div>
+
+                <div class="dados-resultado">
+                    <div class="item-resultado">
+                        <span>Valor estimado</span>
+                        <strong>R$ XX,XX</strong>
+                    </div>
+
+                    <div class="item-resultado">
+                        <span>Prazo estimado</span>
+                        <strong>X,XX horas</strong>
+                    </div>
+                </div>
             </div>
         }
-        
+
     </div>
 </form>
