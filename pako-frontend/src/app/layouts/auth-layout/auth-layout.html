@@ -1,10 +1,53 @@
 <div class="auth-layout">
-  <aside class="auth-brand">
-    <h1>Pako</h1>
-    <p>Gestão e agendamento de entregas</p>
-  </aside>
 
-  <main class="auth-content">
-    <router-outlet></router-outlet>
-  </main>
+    <aside class="auth-brand">
+
+        <div class="brand-header">
+            <h1>Pako</h1>
+        </div>
+
+        <div class="brand-content">
+
+            <div class="brand-apresentacao">
+                <h2>Suas entregas, de forma mais simples.</h2>
+
+                <p>
+                    Organize encomendas, agende coletas e acompanhe
+                    suas entregas em um só lugar.
+                </p>
+            </div>
+
+            <div class="brand-beneficios">
+
+                <div class="beneficio">
+                    <img src="/icons/auth-layout/calendario.svg" alt="">
+                    <span>Agendamento simplificado</span>
+                </div>
+
+                <div class="beneficio">
+                    <img src="/icons/auth-layout/rota.svg" alt="">
+                    <span>Gestão de entregas</span>
+                </div>
+
+                <div class="beneficio">
+                    <img src="/icons/auth-layout/relogio.svg" alt="">
+                    <span>Mais controle sobre sua operação</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer class="brand-footer">
+            <span>© 2026 Pako</span>
+        </footer>
+
+    </aside>
+
+    <main class="auth-content">
+        <div class="auth-form-container">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+
 </div>

@@ -1,168 +1,191 @@
-    aside{
-        background-color: var(--cor-primaria);
-        color: #fff;
-        width: 250px;
-        display: flex;
-        flex-direction: column;
-        padding: 20px;
-        flex-shrink: 0;
-    }   
+aside {
+    background-color: var(--cor-primaria);
+    color: #fff;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    flex-shrink: 0;
+    transition: width 0.25s ease, padding 0.25s ease;
+}
 
-    main{
-        flex: 1;
-        padding: 10px;
-    }
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+}
 
-    .active{
-        background-color: #356B52;
-    }
+.active {
+    background-color: #356B52;
+}
 
-    nav a{
-        color: #fff;
-        text-decoration: none;
-        padding: 16px;
-        border-radius: var(--raio-padrao);
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 16px;
+    border-radius: var(--raio-padrao);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+}
 
-    nav{
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
 
-    .app-layout{
-        display: flex;
-        min-height: 100vh;
-    }
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
 
-    h1{
-        margin-bottom: 24px;
-        margin-left: 20px;
-    }
+h1 {
+    margin: 0 0 0 20px;
+    white-space: nowrap;
+}
 
-    .botao-menu{
-        display: none;
-    }
+.botao-menu {
+    display: none;
+}
 
-    .backdrop {
-        display: none;
-    }
+.backdrop {
+    display: none;
+}
 
-    .menu-recolhido{
-        width: 80px;
-        padding: 8px;
-    }
+.menu-recolhido {
+    width: 80px;
+    padding: 20px 8px;
+}
 
-    .menu-recolhido .texto-link{
-        display: none;
-    }
+.menu-recolhido .texto-link {
+    display: none;
+}
 
-    .menu-recolhido nav a{
-        justify-content: center;
-        padding: 12px;
-    }
+.menu-recolhido nav a {
+    justify-content: center;
+    padding: 16px 12px;
+}
 
-    .menu-recolhido h1{
-        display: none;
-    }
+.menu-recolhido h1 {
+    display: none;
+}
 
-    .botao-recolher{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        width: 40px;
-        height: 40px;
-        background-color: #356B52;
-        color: #fff;
-        border-radius: var(--raio-padrao);
-        border: none;
-    }
+.botao-recolher {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background-color: #356B52;
+    color: #fff;
+    border-radius: var(--raio-padrao);
+    border: none;
+}
 
-    .botao-recolher:focus-visible{
-        outline: 2px solid #fff;
-        outline-offset: 2px;
-    }
+.botao-recolher:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
 
-    .cabecalho-sidebar{
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
+.cabecalho-sidebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
 
-    .menu-recolhido .cabecalho-sidebar{
-        justify-content: center;
-        margin-bottom: 16px;
-    }
+.menu-recolhido .cabecalho-sidebar {
+    justify-content: center;
+}
 
-    .icone img {
+.icone {
+    flex-shrink: 0;
+}
+
+.icone img {
     width: 24px;
     height: 24px;
     display: block;
     filter: brightness(0) invert(1);
 }
 
-    @media (max-width: 768px)   {
-        aside{
-            display: none;
-        }
-
-        .menu-aberto{
-            display: flex;
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100vh;
-            z-index: 20;
-        }
-
-        .botao-menu{
-            display: flex;
-            width: 44px;
-            height: 44px;
-            align-items: center;
-            justify-content: center;
-            background-color: #356B52;
-            color: #fff;
-            border: none;
-            border-radius: var(--raio-padrao);
-            cursor: pointer;
-        }
-
-        .backdrop{
-            display: flex;
-            position: fixed;
-            inset: 0;
-            z-index: 10;
-            background-color: rgba(0, 0, 0, 0.5);
-        }
-
-        .botao-recolher{
-            display: none;
-        }
-
-        .menu-recolhido{
-            width: 250px;
-            padding: 20px;
-        }
-
-        .menu-recolhido .texto-link{
-        display: block;
-        }
-
-        .menu-recolhido nav a{
-            justify-content: flex-start;
-            padding: 16px;
-        }
-
-       .menu-recolhido h1{
-            display: block;
-        }
-
-        .menu-recolhido .cabecalho-sidebar {
-            justify-content: space-between;
-        }
+@media (max-width: 768px) {
+    aside {
+        display: none;
+        transition: none;
     }
+
+    .menu-aberto {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100dvh;
+        overflow-y: auto;
+        z-index: 20;
+    }
+
+    .botao-menu {
+        display: flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        background-color: #356B52;
+        color: #fff;
+        border: none;
+        border-radius: var(--raio-padrao);
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .backdrop {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .botao-recolher {
+        display: none;
+    }
+
+    .menu-recolhido {
+        width: 250px;
+        padding: 20px;
+    }
+
+    .menu-recolhido .texto-link {
+        display: block;
+    }
+
+    .menu-recolhido nav a {
+        justify-content: flex-start;
+        padding: 16px;
+    }
+
+    .menu-recolhido h1 {
+        display: block;
+    }
+
+    .menu-recolhido .cabecalho-sidebar {
+        justify-content: space-between;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    aside {
+        transition: none;
+    }
+}
