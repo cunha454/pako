@@ -15,7 +15,7 @@ export class NovaEncomenda {
     comprimento: new FormControl('', [Validators.required, Validators.min(0.1)]),
     peso: new FormControl('', [Validators.required, Validators.min(0.1)]),
     fragil: new FormControl(false),
-    posicaoVertical: new FormControl(false),
+    posicaoHorizontal: new FormControl(false),
     perecivel: new FormControl(false)
   });
 

@@ -1,107 +1,198 @@
 <form [formGroup]="novaEncomendaForm">
     <div class="nova-encomenda-form">
-        <h2>Criar Encomenda</h2>
-        <div>
-            <div class="campo-formulario">
-                <label for="altura">Altura (cm) <span class="obrigatorio">*</span></label>
-                <input 
-                type="number"
-                id="altura"
-                placeholder="20"
-                formControlName="altura">
-            </div>
 
-            <div class="campo-formulario">
-                <label for="largura">Largura (cm) <span class="obrigatorio">*</span></label>
-                <input 
-                type="number"
-                id="largura"
-                placeholder="17"
-                formControlName="largura">
-            </div>
-        </div>
-        
-        <div>
-            <div class="campo-formulario">
-                <label for="comprimento">Comprimento (cm) <span class="obrigatorio">*</span></label>
-                <input 
-                type="number"
-                id="comprimento"
-                placeholder="12,5"
-                formControlName="comprimento">
-            </div>
+        <div class="cabecalho-formulario">
 
-            <div class="campo-formulario">
-                <label for="peso">Peso (kg) <span class="obrigatorio">*</span></label>
-                <input 
-                type="number"
-                id="peso"
-                placeholder="1,75"
-                formControlName="peso">
+            <div>
+                <h2>Criar encomenda</h2>
+                <p>Configure seu pacote para envio.</p>
             </div>
         </div>
 
-        <div>
-            @if (novaEncomendaForm.controls.altura.touched 
-            && novaEncomendaForm.controls.altura.hasError('required')){
-                <span class="mensagem-erro">Altura necessária</span>
-            }
-            @if (novaEncomendaForm.controls.altura.touched 
-            && novaEncomendaForm.controls.altura.hasError('min')){
-                <span class="mensagem-erro">Altura inválida</span>
-            }
+        <div class="dimensoes">
+            <div class="campo-formulario">
+                <label for="altura">
+                    Altura <span class="obrigatorio">*</span>
+                </label>
 
-            @if (novaEncomendaForm.controls.largura.touched 
-            && novaEncomendaForm.controls.largura.hasError('required')){
-                <span class="mensagem-erro">Largura necessária</span>
-            }
-            @if (novaEncomendaForm.controls.largura.touched 
-            && novaEncomendaForm.controls.largura.hasError('min')){
-                <span class="mensagem-erro">Largura inválida</span>
-            }
+                <div class="campo-medida">
+                    <input
+                        type="number"
+                        id="altura"
+                        placeholder="20"
+                        formControlName="altura">
+                    <span>cm</span>
+                </div>
 
-            @if (novaEncomendaForm.controls.comprimento.touched 
-            && novaEncomendaForm.controls.comprimento.hasError('required')){
-                <span class="mensagem-erro">Comprimento necessário</span>
-            }
-            @if (novaEncomendaForm.controls.comprimento.touched 
-            && novaEncomendaForm.controls.comprimento.hasError('min')){
-                <span class="mensagem-erro">Comprimento inválido</span>
-            }
+                @if (novaEncomendaForm.controls.altura.touched) {
+                    @if (novaEncomendaForm.controls.altura.hasError('required')) {
+                        <span class="mensagem-erro">Altura necessária</span>
+                    }
 
-            @if (novaEncomendaForm.controls.peso.touched 
-            && novaEncomendaForm.controls.peso.hasError('required')){
-                <span class="mensagem-erro">Peso necessário</span>
-            }
-            @if (novaEncomendaForm.controls.peso.touched 
-            && novaEncomendaForm.controls.peso.hasError('min    ')){
-                <span class="mensagem-erro">Peso inválido</span>
-            }
+                    @if (novaEncomendaForm.controls.altura.hasError('min')) {
+                        <span class="mensagem-erro">Altura inválida</span>
+                    }
+                }
+            </div>
+
+            <div class="campo-formulario">
+                <label for="largura">
+                    Largura <span class="obrigatorio">*</span>
+                </label>
+
+                <div class="campo-medida">
+                    <input
+                        type="number"
+                        id="largura"
+                        placeholder="17"
+                        formControlName="largura">
+                    <span>cm</span>
+                </div>
+
+                @if (novaEncomendaForm.controls.largura.touched) {
+                    @if (novaEncomendaForm.controls.largura.hasError('required')) {
+                        <span class="mensagem-erro">Largura necessária</span>
+                    }
+
+                    @if (novaEncomendaForm.controls.largura.hasError('min')) {
+                        <span class="mensagem-erro">Largura inválida</span>
+                    }
+                }
+            </div>
+
+            <div class="campo-formulario">
+                <label for="comprimento">
+                    Comprimento <span class="obrigatorio">*</span>
+                </label>
+
+                <div class="campo-medida">
+                    <input
+                        type="number"
+                        id="comprimento"
+                        placeholder="12,5"
+                        step="any"
+                        formControlName="comprimento">
+                    <span>cm</span>
+                </div>
+
+                @if (novaEncomendaForm.controls.comprimento.touched) {
+                    @if (novaEncomendaForm.controls.comprimento.hasError('required')) {
+                        <span class="mensagem-erro">Comprimento necessário</span>
+                    }
+
+                    @if (novaEncomendaForm.controls.comprimento.hasError('min')) {
+                        <span class="mensagem-erro">Comprimento inválido</span>
+                    }
+                }
+            </div>
+
+            <div class="campo-formulario">
+                <label for="peso">
+                    Peso <span class="obrigatorio">*</span>
+                </label>
+
+                <div class="campo-medida">
+                    <input
+                        type="number"
+                        id="peso"
+                        placeholder="1,75"
+                        step="any"
+                        formControlName="peso">
+                    <span>kg</span>
+                </div>
+
+                @if (novaEncomendaForm.controls.peso.touched) {
+                    @if (novaEncomendaForm.controls.peso.hasError('required')) {
+                        <span class="mensagem-erro">Peso necessário</span>
+                    }
+
+                    @if (novaEncomendaForm.controls.peso.hasError('min')) {
+                        <span class="mensagem-erro">Peso inválido</span>
+                    }
+                }
+            </div>
         </div>
 
-        <div class="adicionais">
-            <label>
-                <input type="checkbox" id="pacote-fragil" formControlName="fragil">
-                Frágil
-            </label>
+        <div class="caracteristicas">
+            <div class="titulo-secao">
+                <h3>Características do pacote</h3>
+                <p>Selecione os cuidados necessários.</p>
+            </div>
 
-            <label>
-                <input type="checkbox" id="pacote-horizontal" formControlName="posicaoVertical  ">
-                Manter na posição vertical
-            </label>
+            <div class="adicionais">
 
-            <label>
-                <input type="checkbox" id="perecivel" formControlName="perecivel">
-                Perecível
-            </label>
+                <label class="opcao-adicional">
+                    <input
+                        type="checkbox"
+                        formControlName="fragil">
+
+                    <img
+                        class="icone-opcao"
+                        src="icons/nova-encomenda/fragil.svg"
+                        alt="">
+
+                    <span>Frágil</span>
+
+                    <img
+                        class="icone-selecionado"
+                        src="icons/certo.svg"
+                        alt="">
+                </label>
+
+                <label class="opcao-adicional">
+                    <input
+                        type="checkbox"
+                        formControlName="perecivel">
+
+                    <img
+                        class="icone-opcao"
+                        src="icons/nova-encomenda/perecivel.svg"
+                        alt="">
+
+                    <span>Perecível</span>
+
+                    <img
+                        class="icone-selecionado"
+                        src="icons/certo.svg"
+                        alt="">
+                </label>
+
+                <label class="opcao-adicional opcao-completa">
+                    <input
+                        type="checkbox"
+                        formControlName="posicaoHorizontal">
+
+                    <img
+                        class="icone-opcao"
+                        src="icons/nova-encomenda/horizontal.svg"
+                        alt="">
+
+                    <span>Manter na posição horizontal</span>
+
+                    <img
+                        class="icone-selecionado"
+                        src="icons/certo.svg"
+                        alt="">
+                </label>
+
+            </div>
         </div>
-        
-        <button type="button" class="btn-primario" [disabled]="novaEncomendaForm.invalid" (click)="abrirLinkDeCompartilhamento()">Criar</button>
+
+        <button
+            type="button"
+            class="btn-primario"
+            [disabled]="novaEncomendaForm.invalid"
+            (click)="abrirLinkDeCompartilhamento()">
+
+            Criar encomenda
+
+            <img src="icons/seta-direita.svg" alt="">
+        </button>
+
     </div>
 
     @if (modalLink) {
         <app-link-de-compartilhamento
-        (fechar)="modalLink = false" />
+            (fechar)="modalLink = false" />
     }
-
 </form>

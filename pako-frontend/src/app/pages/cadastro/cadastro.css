@@ -1,9 +1,9 @@
-.cadastro-form{
+.cadastro-form {
     display: flex;
     flex-direction: column;
-    width: 200px;
-    max-width: 400px;
+    width: 100%;
     gap: 12px;
+    padding: 24px;
     box-sizing: border-box;
 }
 
@@ -72,6 +72,16 @@
 
 h2{
     text-align: center;
+}
+
+.informacoes.endereco {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+}
+
+.endereco .grupo-campo:last-child {
+    grid-column: 1 / -1;
 }
 
 
