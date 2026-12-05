@@ -1,15 +1,29 @@
-import { Component } from '@angular/core';
-import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators
+} from '@angular/forms';
 import { senhaValidacao } from '../../shared/validators/senha.validator';
 import { CampoDeSenha } from '../../shared/components/campo-de-senha/campo-de-senha';
 
 @Component({
   selector: 'app-recuperar-senha',
-  imports: [ReactiveFormsModule, CampoDeSenha],
+  imports: [ReactiveFormsModule, CampoDeSenha, RouterLink],
   templateUrl: './recuperar-senha.html',
   styleUrl: './recuperar-senha.css',
 })
 export class RecuperarSenha {
+
+  private router = inject(Router);
+
+  emailVerificacao = false;
+  aguardandoVerificacao = false;
+
   recuperarSenhaForm = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     senha: new FormControl('', [Validators.required, senhaValidacao]),
@@ -27,9 +41,48 @@ export class RecuperarSenha {
       : { senhaNaoCompativel: true };
   }
 
-  emailVerificacao = false;
+  verificacaoSimuladaEmail(): void {
+    if (
+      this.recuperarSenhaForm.controls.email.invalid ||
+      this.aguardandoVerificacao ||
+      this.emailVerificacao
+    ) {
+      return;
+    }
 
-  verificacaoSimuladaEmail(){
-    this.emailVerificacao = !this.emailVerificacao;
+    this.aguardandoVerificacao = true;
+  }
+
+  confirmarVerificacaoSimulada(): void {
+    if (!this.aguardandoVerificacao) {
+      return;
+    }
+
+    this.aguardandoVerificacao = false;
+    this.emailVerificacao = true;
+  }
+
+  alterarEmail(): void {
+    this.aguardandoVerificacao = false;
+    this.emailVerificacao = false;
+
+    this.recuperarSenhaForm.controls.senha.reset();
+    this.recuperarSenhaForm.controls.confirmarSenha.reset();
+  }
+
+  redefinirSenha(): void {
+    if (
+      !this.emailVerificacao ||
+      this.recuperarSenhaForm.invalid
+    ) {
+      return;
+    }
+
+    this.recuperarSenhaForm.reset();
+
+    this.emailVerificacao = false;
+    this.aguardandoVerificacao = false;
+
+    this.router.navigate(['/login']);
   }
 }
