@@ -101,3 +101,9 @@ input:focus, select:focus, textarea:focus{
     border-color: var(--cor-primaria);
 }
 
+@media (min-width: 769px) {
+    html, body {
+        height: 100%;
+        overflow: hidden;
+    }
+}

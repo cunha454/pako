@@ -1,84 +1,162 @@
+:host {
+    display: block;
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.entregas-agendadas {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.cabecalho-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.cabecalho-formulario h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.cabecalho-formulario p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #78827B;
+}
+
 .filtros {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 20px;
-    margin-bottom: 24px;
-    background-color: #ffffff;
-    border: 1px solid #dfe5e0;
-    border-radius: 6px;
+    gap: 16px;
+    flex-shrink: 0;
 }
 
-.linha-primaria,
-.linha-secundaria {
+.cabecalho-filtros,
+.cabecalho-tabela {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    width: 100%;
+    flex-shrink: 0;
 }
 
-.filtros input {
-    flex: 1;
+.cabecalho-filtros h3,
+.cabecalho-tabela h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
 }
 
-.filtros select {
-    flex: 1;
+.btn-limpar {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--cor-primaria);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
     cursor: pointer;
 }
 
-.btn-secundario {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    height: 40px;
+.btn-limpar:hover {
+    text-decoration: underline;
 }
 
-.linha-primaria button:first-of-type {
-    width: 40px;
-    padding: 0;
+.campo-formulario {
+    min-width: 0;
 }
 
-.icone img {
-    display: block;
-    width: 18px;
-    height: 18px;
+.campo-formulario label {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.campo-pesquisa {
+    position: relative;
+    width: 100%;
+}
+
+.campo-pesquisa input {
+    width: 100%;
+    padding-left: 38px;
+}
+
+.campo-pesquisa img {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.linha-secundaria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.linha-secundaria select {
+    width: 100%;
+    cursor: pointer;
+}
+
+.cabecalho-tabela span {
+    font-size: 0.85rem;
+    color: #78827B;
+}
+
+.container-tabela {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-padrao);
+    background-color: var(--cor-painel);
 }
 
 table {
     width: 100%;
+    min-width: 720px;
     border-spacing: 0;
-    background-color: #ffffff;
-    border: 1px solid #dfe5e0;
-    border-radius: 6px;
-    font-size: 14px;
+    font-size: 0.85rem;
+    text-align: left;
 }
 
 thead th {
     position: sticky;
     top: 0;
     z-index: 1;
-    padding: 16px;
-    background-color: #f0f4f1;
-    border-bottom: 1px solid #dfe5e0;
-    color: #174b35;
-    font-weight: 600;
-    text-align: left;
+    padding: 14px 16px;
+    background-color: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-borda);
+    color: #65766B;
+    font-weight: 500;
     white-space: nowrap;
 }
 
-thead th:first-child {
-    border-top-left-radius: 6px;
-}
-
-thead th:last-child {
-    border-top-right-radius: 6px;
-}
-
 tbody td {
-    height: 60px;
-    padding: 16px;
-    border-bottom: 1px solid #e8ede9;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--cor-borda);
     vertical-align: middle;
 }
 
@@ -87,89 +165,89 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover {
-    background-color: #f5f7f5;
+    background-color: #F8FAF8;
 }
 
-tbody td:first-child {
-    color: #174b35;
+.codigo-pedido {
+    color: var(--cor-primaria);
     font-weight: 600;
 }
 
 .status {
     display: inline-flex;
     align-items: center;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 12px;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
     font-weight: 500;
     white-space: nowrap;
 }
 
+.status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    flex-shrink: 0;
+}
+
 .status-cliente {
-    background-color: #fff4d6;
-    color: #8a6508;
+    background-color: #FBF3DB;
+    color: #8A6508;
 }
 
 .status-coleta {
-    background-color: #e6eefb;
-    color: #315c99;
+    background-color: #E8EEF8;
+    color: #315C99;
 }
 
 .status-transporte {
-    background-color: #e3f2e8;
-    color: #246b40;
+    background-color: #E3EFE7;
+    color: #246B40;
+}
+
+.data-horario {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.horario {
+    color: #78827B;
+    font-size: 0.75rem;
 }
 
 .estado-vazio {
-    padding: 60px 20px;
+    padding: 40px 16px;
     text-align: center;
-    color: #758278;
+    color: #78827B;
 }
 
 @media (max-width: 768px) {
+    .entregas-agendadas {
+        padding: 16px;
+        gap: 16px;
+    }
 
     .filtros {
-        padding: 12px;
-    }
-
-    .linha-primaria {
-        flex-wrap: wrap;
-    }
-
-    .linha-primaria input {
-        flex: 1;
-    }
-
-    .linha-primaria button:last-of-type {
-        width: 100%;
+        padding: 14px;
+        gap: 12px;
     }
 
     .linha-secundaria {
-        flex-direction: column;
-        align-items: stretch;
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 
-    .linha-secundaria select {
-        flex: none;
-        width: 100%;
+    .cabecalho-tabela {
+        flex-wrap: wrap;
     }
 
     thead th,
     tbody td {
-        padding: 12px 8px;
-        font-size: 12px;
-    }
-
-    th:nth-child(4),
-    td:nth-child(4),
-    th:nth-child(5),
-    td:nth-child(5) {
-        display: none;
-    }
-
-    .status {
-        font-size: 11px;
-        padding: 5px 8px;
-        white-space: normal;
+        padding: 12px;
     }
 }
