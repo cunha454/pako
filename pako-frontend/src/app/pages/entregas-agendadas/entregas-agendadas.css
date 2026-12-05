@@ -228,7 +228,7 @@ tbody tr:hover {
 
 @media (max-width: 768px) {
     .entregas-agendadas {
-        padding: 16px;
+        padding: 12px;
         gap: 16px;
     }
 
@@ -244,10 +244,63 @@ tbody tr:hover {
 
     .cabecalho-tabela {
         flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .container-tabela {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    table {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
     }
 
     thead th,
     tbody td {
-        padding: 12px;
+        padding: 12px 8px;
+        font-size: 0.75rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4),
+    th:nth-child(5),
+    td:nth-child(5) {
+        display: none;
+    }
+
+    th:nth-child(1) {
+        width: 20%;
+    }
+
+    th:nth-child(2) {
+        width: 35%;
+    }
+
+    th:nth-child(3) {
+        width: 45%;
+    }
+
+    .status {
+        font-size: 0.7rem;
+        padding: 5px 8px;
+        white-space: normal;
+        max-width: 100%;
+        line-height: 1.4;
+    }
+
+    .status::before {
+        width: 5px;
+        height: 5px;
+    }
+
+    .campo-pesquisa input {
+        min-width: 0;
     }
 }
