@@ -1,1 +1,143 @@
-<p>entregas-concluidas works!</p>
+<div class="entregas-agendadas">
+
+    <div class="cabecalho-formulario">
+        <h2>Entregas Concluídas</h2>
+        <p>Consulte o histórico de entregas realizadas e canceladas.</p>
+    </div>
+
+    <form class="painel filtros" [formGroup]="entregasConcluidasForm">
+
+        <div class="cabecalho-filtros">
+            <h3>Filtros de pesquisa</h3>
+
+            <button
+                type="button"
+                class="btn-limpar"
+                (click)="limparFiltros()">
+                Limpar filtros
+            </button>
+        </div>
+
+        <div class="campo-formulario">
+            <label for="codigo-ou-cliente">Buscar encomenda</label>
+
+            <div class="campo-pesquisa">
+                <img src="/icons/entregas-agendadas/pesquisa.svg" alt="">
+
+                <input
+                    type="text"
+                    id="codigo-ou-cliente"
+                    formControlName="codigoOuCliente"
+                    placeholder="Código do pedido ou nome do cliente">
+            </div>
+        </div>
+
+        <div class="linha-secundaria">
+
+            <div class="campo-formulario">
+                <label for="status">Status de avaliação</label>
+
+                <select id="status" formControlName="statusAvaliacao">
+                    <option value="">Todas</option>
+                    <option value="feitas">Avaliadas</option>
+                    <option value="pendente">Pendentes de avaliação</option>
+                </select>
+            </div>
+
+            <div class="linha-secundaria">
+
+                <div class="campo-formulario">
+                    <label for="periodo-inicial">Período inicial</label>
+
+                    <input
+                        type="date"
+                        id="periodo-inicial"
+                        formControlName="periodoInicial">
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="periodo-final">Período final</label>
+
+                    <input
+                        type="date"
+                        id="periodo-final"
+                        formControlName="periodoFinal">
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <div class="cabecalho-tabela">
+        <h3>Histórico de entregas</h3>
+    </div>
+
+    <div class="container-tabela">
+
+        <div class="abas-entregas">
+
+            <button
+                type="button"
+                class="btn-aba"
+                [class.ativo]="abaSelecionada() === 'concluidas'"
+                [attr.aria-pressed]="abaSelecionada() === 'concluidas'"
+                (click)="alternarAba('concluidas')">
+                Entregas concluídas com sucesso
+            </button>
+
+            <button
+                type="button"
+                class="btn-aba"
+                [class.ativo]="abaSelecionada() === 'canceladas'"
+                [attr.aria-pressed]="abaSelecionada() === 'canceladas'"
+                (click)="alternarAba('canceladas')">
+                Entregas canceladas
+            </button>
+
+        </div>
+
+        <div class="conteudo-tabela">
+
+            @if (abaSelecionada() === 'concluidas') {
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Data da entrega</th>
+                            <th>Avaliação</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+                </table>
+
+            } @else {
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Data do cancelamento</th>
+                            <th>Motivo</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+                </table>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>
