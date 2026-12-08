@@ -1,4 +1,4 @@
-:root{
+:root {
     --cor-primaria: #174B35;
     --cor-fundo: #F5F7F5;
     --cor-painel: #FFFFFF;
@@ -6,63 +6,61 @@
     --raio-padrao: 6px;
 }
 
-body{
+* {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
     background-color: var(--cor-fundo);
     font-family: 'Inter', Arial, sans-serif;
 }
 
-* {
-    box-sizing: border-box;
-}
-
-.btn-primario{
-    background-color: var(--cor-primaria);
-    color: #fff;
-    border: none;
+.btn-primario,
+.btn-secundario {
     border-radius: var(--raio-padrao);
-    padding: 12px 16px;
     cursor: pointer;
 }
 
-.btn-primario:hover:not(:disabled){
+.btn-primario {
+    background-color: var(--cor-primaria);
+    color: #FFF;
+    border: none;
+    padding: 12px 16px;
+}
+
+.btn-primario:hover:not(:disabled) {
     background-color: #216747;
     transition: ease;
     transform: translateY(-2px);
 }
 
-.btn-primario:disabled{
-    opacity: 0.5;
-    cursor: default;
-}
-
-.btn-secundario{
+.btn-secundario {
     background-color: transparent;
     color: var(--cor-primaria);
     border: 1px solid var(--cor-primaria);
-    border-radius: var(--raio-padrao);
     padding: 10px 16px;
-    cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
-.btn-secundario:hover:not(:disabled){
+.btn-secundario:hover:not(:disabled) {
     background-color: #EAF2ED;
 }
 
-.btn-secundario:disabled{
+.btn-primario:disabled,
+.btn-secundario:disabled {
     opacity: 0.5;
     cursor: default;
 }
 
-.painel{
+.painel {
     background-color: var(--cor-painel);
     border: 1px solid var(--cor-borda);
     border-radius: var(--raio-padrao);
     padding: 20px;
 }
 
-.mensagem-erro{
+.mensagem-erro {
     display: block;
     color: #C62828;
     font-size: 0.8rem;
@@ -70,17 +68,19 @@ body{
     line-height: 1.4;
 }
 
-.obrigatorio{
+.obrigatorio {
     color: #C62828;
 }
 
-.campo-formulario{
+.campo-formulario {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-input, select, textarea{
+input,
+select,
+textarea {
     padding: 10px 12px;
     border: 1px solid #D1D9D3;
     border-radius: var(--raio-padrao);
@@ -88,22 +88,322 @@ input, select, textarea{
     transition: border-color 0.2s ease;
 }
 
-input::placeholder, textarea::placeholder{
+input::placeholder,
+textarea::placeholder {
     color: #929B95;
 }
 
-input:hover, select:hover, textarea:hover{
+input:hover,
+select:hover,
+textarea:hover {
     border-color: #9BAFA2;
 }
 
-input:focus, select:focus, textarea:focus{
+input:focus,
+select:focus,
+textarea:focus {
     outline: none;
     border-color: var(--cor-primaria);
 }
 
+.entregas-agendadas {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.entregas-agendadas :is(.cabecalho-formulario, .filtros) {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.entregas-agendadas .cabecalho-formulario {
+    gap: 4px;
+}
+
+.entregas-agendadas .cabecalho-formulario h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.entregas-agendadas .cabecalho-formulario p {
+    margin: 0;
+}
+
+.entregas-agendadas :is(.cabecalho-formulario p, .cabecalho-tabela span) {
+    font-size: 0.85rem;
+    color: #78827B;
+}
+
+.entregas-agendadas .filtros {
+    gap: 16px;
+}
+
+.entregas-agendadas :is(.cabecalho-filtros, .cabecalho-tabela) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.entregas-agendadas :is(.cabecalho-filtros, .cabecalho-tabela) h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.entregas-agendadas .btn-limpar {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: var(--cor-primaria);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.entregas-agendadas .btn-limpar:hover {
+    text-decoration: underline;
+}
+
+.entregas-agendadas .campo-formulario {
+    min-width: 0;
+}
+
+.entregas-agendadas .campo-formulario label {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.entregas-agendadas .campo-pesquisa {
+    position: relative;
+    width: 100%;
+}
+
+.entregas-agendadas .campo-pesquisa input {
+    width: 100%;
+    padding-left: 38px;
+}
+
+.entregas-agendadas .campo-pesquisa img {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.entregas-agendadas .linha-secundaria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.entregas-agendadas .linha-secundaria select {
+    width: 100%;
+    cursor: pointer;
+}
+
+.entregas-agendadas :where(.container-tabela, .conteudo-tabela) {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+}
+
+.entregas-agendadas .container-tabela {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-padrao);
+    background-color: var(--cor-painel);
+}
+
+.entregas-agendadas table {
+    width: 100%;
+    min-width: 720px;
+    border-spacing: 0;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.entregas-agendadas :is(thead th, tbody td) {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.entregas-agendadas thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--cor-fundo);
+    color: #65766B;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.entregas-agendadas tbody td {
+    vertical-align: middle;
+}
+
+.entregas-agendadas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.entregas-agendadas tbody tr:hover {
+    background-color: #F8FAF8;
+}
+
+.entregas-agendadas .codigo-pedido {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+.entregas-agendadas .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.entregas-agendadas .status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    flex-shrink: 0;
+}
+
+.entregas-agendadas .status-cliente {
+    background-color: #FBF3DB;
+    color: #8A6508;
+}
+
+.entregas-agendadas .status-coleta {
+    background-color: #E8EEF8;
+    color: #315C99;
+}
+
+.entregas-agendadas .status-transporte {
+    background-color: #E3EFE7;
+    color: #246B40;
+}
+
+.entregas-agendadas .data-horario {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.entregas-agendadas .horario {
+    color: #78827B;
+    font-size: 0.75rem;
+}
+
+.entregas-agendadas .estado-vazio {
+    padding: 40px 16px;
+    text-align: center;
+    color: #78827B;
+}
+
 @media (min-width: 769px) {
-    html, body {
+    html,
+    body {
         height: 100%;
         overflow: hidden;
+    }
+}
+
+@media (max-width: 768px) {
+    .entregas-agendadas {
+        padding: 12px;
+        gap: 16px;
+    }
+
+    .entregas-agendadas .filtros {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .entregas-agendadas .linha-secundaria {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .entregas-agendadas .cabecalho-tabela {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .entregas-agendadas .container-tabela {
+        width: 100%;
+    }
+
+    .entregas-agendadas :where(.container-tabela, .conteudo-tabela) {
+        overflow-x: hidden;
+    }
+
+    .entregas-agendadas table {
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    .entregas-agendadas :is(thead th, tbody td) {
+        padding: 12px 8px;
+        font-size: 0.75rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .entregas-agendadas :is(th, td):is(:nth-child(4), :nth-child(5)) {
+        display: none;
+    }
+
+    .entregas-agendadas th:nth-child(1) {
+        width: 20%;
+    }
+
+    .entregas-agendadas th:nth-child(2) {
+        width: 35%;
+    }
+
+    .entregas-agendadas th:nth-child(3) {
+        width: 45%;
+    }
+
+    .entregas-agendadas .status {
+        font-size: 0.7rem;
+        padding: 5px 8px;
+        white-space: normal;
+        max-width: 100%;
+        line-height: 1.4;
+    }
+
+    .entregas-agendadas .status::before {
+        width: 5px;
+        height: 5px;
+    }
+
+    .entregas-agendadas .campo-pesquisa input {
+        min-width: 0;
     }
 }
