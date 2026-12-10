@@ -1,0 +1,39 @@
+<div class="modal-overlay">
+
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-confirmacao"
+  >
+
+    <h2 id="titulo-confirmacao">
+      Confirme
+    </h2>
+
+    <p>
+        Digite o motivo do cancelamento da encomenda.
+    </p>
+
+    <label for="motivo"></label>
+
+    <textarea 
+    id="motivo"
+    [formControl]="motivo">
+    </textarea>
+
+    @if (motivo.touched && motivo.hasError('required')){
+        <span class="mensagem-erro">O motivo do cancelamento é obrigatório</span>
+    }
+
+    <div class="acoes">
+      <button type="button" class="btn-primario " (click)="enviarMotivo()">
+        Salvar
+      </button>
+
+      <button type="button" class="btn-secundario" (click)="fechar.emit()">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
