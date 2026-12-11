@@ -1,0 +1,253 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal {
+  background-color: var(--cor-painel);
+
+  width: 100%;
+  max-width: 800px;
+  max-height: calc(100dvh - 32px);
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px;
+  border-radius: var(--raio-padrao);
+  overflow: hidden;
+}
+
+.modal h2 {
+  margin: 0 0 20px;
+
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+
+  flex-shrink: 0;
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 16px;
+
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.categoria {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+  padding: 16px;
+
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+}
+
+.categoria h3 {
+  margin: 0 0 4px;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+}
+
+.informacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topico {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #65766B;
+}
+
+.conteudo {
+  min-width: 0;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #26352C;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.data-horario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.horario {
+  font-size: 0.75rem;
+  color: #78827B;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  min-width: 0;
+  padding: 5px 10px;
+  border-radius: 20px;
+
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.status::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.status-cliente {
+  background-color: #FBF3DB;
+  color: #8A6508;
+}
+
+.status-coleta {
+  background-color: #E8EEF8;
+  color: #315C99;
+}
+
+.status-transporte {
+  background-color: #E3EFE7;
+  color: #246B40;
+}
+
+.cuidados-especiais {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding-top: 12px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.cuidados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cuidado {
+  padding: 5px 10px;
+
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+
+  font-size: 0.75rem;
+  color: #65766B;
+}
+
+.descricao {
+  margin: 0;
+
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #65766B;
+}
+
+.link-agendamento {
+  padding: 12px;
+
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+
+  font-size: 0.8rem;
+  color: #65766B;
+
+  overflow-wrap: anywhere;
+}
+
+.categoria .btn-primario {
+  width: 100%;
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-top: 20px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .modal {
+    max-width: 480px;
+    padding: 20px;
+  }
+
+  .categorias {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    padding: 16px;
+  }
+
+  .modal h2 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+  }
+
+  .categoria {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .informacao {
+    gap: 8px;
+  }
+
+  .status {
+    font-size: 0.7rem;
+    padding: 5px 8px;
+  }
+
+  .acoes {
+    margin-top: 16px;
+  }
+
+  .acoes button {
+    flex: 1;
+  }
+}

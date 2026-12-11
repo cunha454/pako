@@ -1,0 +1,138 @@
+<div class="modal-overlay">
+
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-pedido"
+  >
+
+    <h2 id="titulo-pedido">
+      Informações do pedido
+    </h2>
+
+    <div class="categorias">
+
+      <section class="categoria">
+
+        <h3>Dados do pedido</h3>
+
+        <div class="informacao">
+          <span class="topico">Código</span>
+          <span class="conteudo">0001</span>
+        </div>
+
+        <div class="informacao">
+          <span class="topico">Cliente</span>
+          <span class="conteudo">—</span>
+        </div>
+
+        <div class="informacao">
+          <span class="topico">Status</span>
+          <span class="status status-cliente">
+            Aguardando cliente
+          </span>
+        </div>
+
+      </section>
+
+      <section class="categoria">
+
+        <h3>Agendamento</h3>
+
+        <div class="informacao">
+          <span class="topico">Recebimento</span>
+
+          <div class="data-horario">
+            <span class="conteudo">—/—/————</span>
+            <span class="horario">—:—</span>
+          </div>
+        </div>
+
+        <div class="informacao">
+          <span class="topico">Coleta prevista</span>
+
+          <div class="data-horario">
+            <span class="conteudo">—/—/————</span>
+            <span class="horario">—:—</span>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="categoria">
+
+        <h3>Características do pacote</h3>
+
+        <div class="informacao">
+          <span class="topico">Altura</span>
+          <span class="conteudo">— cm</span>
+        </div>
+
+        <div class="informacao">
+          <span class="topico">Largura</span>
+          <span class="conteudo">— cm</span>
+        </div>
+
+        <div class="informacao">
+          <span class="topico">Comprimento</span>
+          <span class="conteudo">— cm</span>
+        </div>
+
+        <div class="informacao">
+          <span class="topico">Peso</span>
+          <span class="conteudo">— kg</span>
+        </div>
+
+        <div class="cuidados-especiais">
+
+          <span class="topico">Cuidados especiais</span>
+
+          <div class="cuidados">
+            <span class="conteudo">Não informado</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="categoria">
+
+        <h3>Link de agendamento</h3>
+
+        <p class="descricao">
+          Compartilhe o link com o cliente para que ele
+          realize o agendamento da entrega.
+        </p>
+
+        <div class="link-agendamento">
+          Link indisponível
+        </div>
+
+        <button
+          type="button"
+          class="btn-primario"
+          disabled
+        >
+          Copiar link
+        </button>
+
+      </section>
+
+    </div>
+
+    <div class="acoes">
+
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="fechar.emit()"
+      >
+        Fechar
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
