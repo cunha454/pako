@@ -96,4 +96,8 @@
     @if (modalAvaliarAberto){
         <app-avaliar-entrega (fechar)="modalAvaliarAberto = false" />
     }
+
+    @if (modalVerAvaliacao){
+        <app-ver-avaliacao (fechar)="modalVerAvaliacao = false"/>
+    }
 </div>

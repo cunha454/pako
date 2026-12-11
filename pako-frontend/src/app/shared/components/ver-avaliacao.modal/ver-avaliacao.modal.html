@@ -1,0 +1,65 @@
+<div class="modal-overlay">
+
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-avaliacao"
+  >
+
+    <h2 id="titulo-avaliacao">
+      Avaliação da entrega
+    </h2>
+
+    <div class="avaliacao">
+
+      <label>Nota da entrega</label>
+
+      <div
+        class="estrelas"
+        role="img"
+        aria-label="4 de 5 estrelas"
+      >
+
+        @for (nota of [1, 2, 3, 4, 5]; track nota) {
+          <span
+            class="estrela"
+            [class.selecionada]="nota <= 4"
+            aria-hidden="true"
+          >
+            ★
+          </span>
+        }
+
+      </div>
+
+    </div>
+
+    @if (true) {
+      <div class="campo-formulario">
+
+        <label for="comentario">Comentário</label>
+
+        <textarea
+          id="comentario"
+          disabled
+        >A entrega foi realizada dentro do horário previsto. O entregador foi cuidadoso com a encomenda.</textarea>
+
+      </div>
+    }
+
+    <div class="acoes">
+
+      <button
+        type="button"
+        class="btn-primario"
+        (click)="fechar.emit()"
+      >
+        Fechar
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
