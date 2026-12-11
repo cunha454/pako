@@ -90,6 +90,10 @@
     </div>
 
     @if (modalCancelamentoAberto){
-        <app-cancelar-encomenda (fechar)="modalCancelamentoAberto = false"></app-cancelar-encomenda> 
+        <app-cancelar-encomenda (fechar)="modalCancelamentoAberto = false" />
+    }
+
+    @if (modalAvaliarAberto){
+        <app-avaliar-entrega (fechar)="modalAvaliarAberto = false" />
     }
 </div>

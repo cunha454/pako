@@ -1,0 +1,87 @@
+<div class="modal-overlay">
+
+  <div
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-avaliacao"
+  >
+
+    <h2 id="titulo-avaliacao">Avalie</h2>
+
+    <fieldset class="avaliacao">
+
+      <legend>
+        Nota da entrega
+        <span class="obrigatorio">*</span>
+      </legend>
+
+      <div class="estrelas">
+
+        @for (nota of [1, 2, 3, 4, 5]; track nota) {
+          <label
+            class="estrela"
+            [class.selecionada]="avaliacao.controls.estrelas.value >= nota"
+          >
+
+            <input
+              type="radio"
+              name="avaliacao"
+              [value]="nota"
+              [formControl]="avaliacao.controls.estrelas"
+              [attr.aria-label]="nota + (nota === 1 ? ' estrela' : ' estrelas')"
+            >
+
+            <span aria-hidden="true">★</span>
+
+          </label>
+        }
+
+      </div>
+
+      @if (avaliacao.controls.estrelas.touched &&
+           avaliacao.controls.estrelas.invalid) {
+        <span class="mensagem-erro">
+          Selecione uma avaliação.
+        </span>
+      }
+
+    </fieldset>
+
+    <div class="campo-formulario">
+
+      <label for="comentario">
+        Comentário <span class="opcional">(opcional)</span>
+      </label>
+
+      <textarea
+        id="comentario"
+        placeholder="Conte como foi sua experiência com a entrega."
+        [formControl]="avaliacao.controls.comentario"
+      ></textarea>
+
+    </div>
+
+    <div class="acoes">
+
+      <button
+        type="button"
+        class="btn-primario"
+        (click)="enviarAvaliacao()"
+      >
+        Salvar
+      </button>
+
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="fechar.emit()"
+      >
+        Cancelar
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
