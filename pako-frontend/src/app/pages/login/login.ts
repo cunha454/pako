@@ -1,8 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CampoDeSenha } from '../../shared/components/campo-de-senha/campo-de-senha';
-
 
 @Component({
   selector: 'app-login',
@@ -11,6 +10,8 @@ import { CampoDeSenha } from '../../shared/components/campo-de-senha/campo-de-se
   styleUrl: './login.css',
 })
 export class Login {
+  private router = inject(Router)
+
   loginForm = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
     senha: new FormControl('', Validators.required)
@@ -19,12 +20,10 @@ export class Login {
   onSubmit(){
     if (this.loginForm.valid){
       console.log("Sucesso")
-      this.mostrarAviso = true
+      this.router.navigate(["/dashboard"]);
     } else {
       console.log("Falha")
       this.loginForm.markAllAsTouched()
     }
   }
-
-  mostrarAviso = false
 }
