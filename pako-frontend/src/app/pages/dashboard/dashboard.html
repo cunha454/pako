@@ -1,1 +1,320 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+
+    <div class="cabecalho-dashboard">
+
+        <div class="cabecalho-formulario">
+            <h2>Dashboard</h2>
+            <p>Acompanhe suas entregas e seu desempenho.</p>
+        </div>
+
+        <div class="atalhos">
+
+            <button
+                type="button"
+                class="btn-secundario"
+                routerLink="/simular-frete">
+
+                <img src="/icons/dashboard/calculadora.svg" alt="">
+                Simular frete
+            </button>
+
+            <button
+                type="button"
+                class="btn-primario"
+                routerLink="/nova-encomenda">
+
+                <img src="/icons/dashboard/+.svg" alt="">
+                Nova encomenda
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="indicadores">
+
+        <section class="painel indicador">
+
+            <div class="cabecalho-indicador">
+
+                <h3>Entregas concluídas no mês</h3>
+
+                <div class="icone-indicador">
+                    <img src="/icons/dashboard/concluidas.svg" alt="">
+                </div>
+
+            </div>
+
+            <span class="valor-indicador">0</span>
+
+            <span class="descricao-indicador">
+                {{ periodoSelecionado }}
+            </span>
+
+        </section>
+
+        <section class="painel indicador">
+
+            <div class="cabecalho-indicador">
+
+                <h3>Entregas aguardando coleta</h3>
+
+                <div class="icone-indicador">
+                    <img src="/icons/dashboard/coleta.svg" alt="">
+                </div>
+
+            </div>
+
+            <span class="valor-indicador">0</span>
+
+            <a
+                class="link-indicador"
+                routerLink="/entregas-agendadas">
+
+                Ver entregas agendadas
+
+                <img src="/icons/seta-direita.svg" alt="">
+            </a>
+
+        </section>
+
+    </div>
+
+    <form [formGroup]="dashboardForm" class="graficos">
+
+        <section class="painel grafico"
+            formGroupName="graficoMensal">
+
+            <div class="cabecalho-grafico">
+                <h3>Entregas por mês</h3>
+                <p>Entregas concluídas ao longo do ano.</p>
+            </div>
+
+            <div class="container-grafico">
+
+                <svg
+                    viewBox="0 0 400 240"
+                    role="img"
+                    aria-label="Gráfico mensal sem entregas concluídas">
+
+                    @for (valor of escala; track valor){
+
+                        <line
+                            class="linha-grade"
+                            x1="30"
+                            x2="390"
+                            [attr.y1]="200 - valor * 36"
+                            [attr.y2]="200 - valor * 36" />
+
+                        <text
+                            class="rotulo-grafico"
+                            x="20"
+                            [attr.y]="204 - valor * 36"
+                            text-anchor="end">
+
+                            {{ valor }}
+
+                        </text>
+
+                    }
+
+                    <line
+                        class="eixo-grafico"
+                        x1="30"
+                        y1="20"
+                        x2="30"
+                        y2="200" />
+
+                    <line
+                        class="eixo-grafico"
+                        x1="30"
+                        y1="200"
+                        x2="390"
+                        y2="200" />
+
+                    @for (mes of meses; track mes; let indice = $index){
+
+                        <text
+                            class="rotulo-grafico"
+                            [attr.x]="45 + indice * 30"
+                            y="220"
+                            text-anchor="middle">
+
+                            {{ mes.slice(0, 3) }}
+
+                        </text>
+
+                    }
+
+                </svg>
+
+                <span class="estado-vazio">
+                    Nenhuma entrega concluída
+                </span>
+
+            </div>
+
+            <div class="filtros-grafico">
+
+                <div class="campo-formulario">
+
+                    <label for="ano-mensal">Ano</label>
+
+                    <select
+                        id="ano-mensal"
+                        formControlName="ano">
+
+                        @for (ano of anos; track ano){
+                            <option [ngValue]="ano">
+                                {{ ano }}
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="painel grafico"
+            formGroupName="graficoDiario">
+
+            <div class="cabecalho-grafico">
+                <h3>Entregas por dia</h3>
+                <p>Entregas concluídas ao longo do mês.</p>
+            </div>
+
+            <div class="container-grafico">
+
+                <svg
+                    viewBox="0 0 400 240"
+                    role="img"
+                    aria-label="Gráfico diário com zero entregas concluídas">
+
+                    @for (valor of escala; track valor){
+
+                        <line
+                            class="linha-grade"
+                            x1="30"
+                            x2="390"
+                            [attr.y1]="200 - valor * 36"
+                            [attr.y2]="200 - valor * 36" />
+
+                        <text
+                            class="rotulo-grafico"
+                            x="20"
+                            [attr.y]="204 - valor * 36"
+                            text-anchor="end">
+
+                            {{ valor }}
+
+                        </text>
+
+                    }
+
+                    <line
+                        class="eixo-grafico"
+                        x1="30"
+                        y1="20"
+                        x2="30"
+                        y2="200" />
+
+                    <line
+                        class="eixo-grafico"
+                        x1="30"
+                        y1="200"
+                        x2="390"
+                        y2="200" />
+
+                    <line
+                        class="linha-entregas"
+                        x1="30"
+                        y1="200"
+                        x2="390"
+                        y2="200" />
+
+                    @for (dia of diasDoMes; track dia){
+
+                        <circle
+                            class="ponto-grafico"
+                            [attr.cx]="30 + (dia - 1) * 360 / (diasDoMes.length - 1)"
+                            cy="200"
+                            r="2" />
+
+                        @if (dia === 1
+                            || (dia % 5 === 0 && dia < diasDoMes.length - 2)
+                            || dia === diasDoMes.length){
+
+                            <text
+                                class="rotulo-grafico"
+                                [attr.x]="30 + (dia - 1) * 360 / (diasDoMes.length - 1)"
+                                y="220"
+                                text-anchor="middle">
+
+                                {{ dia }}
+
+                            </text>
+
+                        }
+
+                    }
+
+                </svg>
+
+                <span class="estado-vazio">
+                    Nenhuma entrega concluída
+                </span>
+
+            </div>
+
+            <div class="filtros-grafico">
+
+                <div class="campo-formulario">
+
+                    <label for="mes-diario">Mês</label>
+
+                    <select
+                        id="mes-diario"
+                        formControlName="mes">
+
+                        @for (mes of meses; track mes; let indice = $index){
+
+                            <option [ngValue]="indice">
+                                {{ mes }}
+                            </option>
+
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="campo-formulario">
+
+                    <label for="ano-diario">Ano</label>
+
+                    <select
+                        id="ano-diario"
+                        formControlName="ano">
+
+                        @for (ano of anos; track ano){
+
+                            <option [ngValue]="ano">
+                                {{ ano }}
+                            </option>
+
+                        }
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </form>
+
+</div>
