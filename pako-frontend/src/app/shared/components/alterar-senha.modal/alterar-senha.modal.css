@@ -1,0 +1,128 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+    z-index: 1000;
+}
+
+.modal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    background-color: var(--cor-painel);
+    width: 100%;
+    max-width: 421px;
+    max-height: calc(100dvh - 32px);
+    padding: 24px;
+    border-radius: var(--raio-padrao);
+
+    overflow-y: auto;
+}
+
+.cabecalho-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cabecalho-modal h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.cabecalho-modal p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #78827B;
+    line-height: 1.5;
+}
+
+.alterar-senha-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.campo-formulario {
+    min-width: 0;
+}
+
+.campo-formulario label {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.campo-formulario input,
+.campo-formulario app-campo-de-senha {
+    display: block;
+    width: 100%;
+}
+
+.requisitos-senha {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 0;
+}
+
+.titulo-requisitos {
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+    color: #78827B;
+}
+
+.requisito {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #78827B;
+    transition: color 0.2s ease;
+}
+
+.requisito img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex-shrink: 0;
+    opacity: 0.5;
+}
+
+.requisito.atendido {
+    color: var(--cor-primaria);
+}
+
+.requisito.atendido img {
+    opacity: 1;
+    filter: brightness(0) saturate(100%)
+            invert(22%) sepia(25%)
+            saturate(1238%) hue-rotate(103deg)
+            brightness(95%) contrast(93%);
+}
+
+.acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+    .modal {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .acoes button {
+        flex: 1;
+    }
+}

@@ -1,1 +1,440 @@
-<p>perfil works!</p>
+
+<div class="perfil">
+
+    <div class="cabecalho-formulario">
+        <div>
+            <h2>Meu perfil</h2>
+        </div>
+
+        <div class="acoes-perfil">
+            @if (editando){
+                <button type="button"
+                    class="btn-secundario"
+                    (click)="cancelarEdicao()">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                    class="btn-primario"
+                    (click)="salvarAlteracoes()">
+                    Salvar alterações
+                </button>
+            } @else {
+                <button type="button"
+                    class="btn-primario btn-editar"
+                    (click)="editarPerfil()">
+                    <img src="/icons/perfil/editar.svg" alt="">
+                    Editar perfil
+                </button>
+            }
+        </div>
+    </div>
+
+    <form [formGroup]="perfilForm">
+
+        <section class="painel" formGroupName="identificacao">
+
+            <div class="cabecalho-painel">
+                <img src="/icons/perfil/cadastro.svg" alt="">
+                <h3>Dados cadastrais</h3>
+            </div>
+
+            <div class="campos-perfil">
+
+                @if (perfilForm.controls.identificacao.controls.tipoPessoa.value === 'fisica'){
+
+                    <div class="campo-formulario">
+                        <label for="nome-completo">
+                            Nome completo
+                            @if (editando){
+                                <span class="obrigatorio">*</span>
+                            }
+                        </label>
+
+                        @if (editando){
+                            <input type="text"
+                                id="nome-completo"
+                                formControlName="nomeCompleto">
+
+                            @if (perfilForm.controls.identificacao.controls.nomeCompleto.touched
+                                && perfilForm.controls.identificacao.controls.nomeCompleto.invalid){
+                                <span class="mensagem-erro">
+                                    Informe seu nome completo.
+                                </span>
+                            }
+                        } @else {
+                            <p>—</p>
+                        }
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label>CPF</label>
+                        <p [class.campo-bloqueado]="editando">
+                            —
+                            @if (editando){
+                                <img src="/icons/perfil/cadeado.svg" alt="Campo não editável">
+                            }
+                        </p>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="nome-comercial">Nome comercial</label>
+
+                        @if (editando){
+                            <input type="text"
+                                id="nome-comercial"
+                                formControlName="nomeComercial">
+                        } @else {
+                            <p>—</p>
+                        }
+                    </div>
+
+                } @else {
+
+                    <div class="campo-formulario">
+                        <label for="nome-fantasia">
+                            Nome fantasia
+                            @if (editando){
+                                <span class="obrigatorio">*</span>
+                            }
+                        </label>
+
+                        @if (editando){
+                            <input type="text"
+                                id="nome-fantasia"
+                                formControlName="nomeFantasia">
+
+                            @if (perfilForm.controls.identificacao.controls.nomeFantasia.touched
+                                && perfilForm.controls.identificacao.controls.nomeFantasia.invalid){
+                                <span class="mensagem-erro">
+                                    Informe o nome fantasia.
+                                </span>
+                            }
+                        } @else {
+                            <p>—</p>
+                        }
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label>CNPJ</label>
+                        <p [class.campo-bloqueado]="editando">
+                            —
+                            @if (editando){
+                                <img src="/icons/perfil/cadeado.svg" alt="Campo não editável">
+                            }
+                        </p>
+                    </div>
+
+                }
+
+                <div class="campo-formulario">
+                    <label for="telefone">
+                        Telefone
+                        @if (editando){
+                            <span class="obrigatorio">*</span>
+                        }
+                    </label>
+
+                    @if (editando){
+                        <input type="tel"
+                            id="telefone"
+                            formControlName="telefone"
+                            placeholder="(00) 00000-0000">
+
+                        @if (perfilForm.controls.identificacao.controls.telefone.touched
+                            && perfilForm.controls.identificacao.controls.telefone.invalid){
+                            <span class="mensagem-erro">
+                                Informe um telefone válido.
+                            </span>
+                        }
+                    } @else {
+                        <p>—</p>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="email">
+                        E-mail
+                        @if (editando){
+                            <span class="obrigatorio">*</span>
+                        }
+                    </label>
+
+                    @if (editando){
+                        <input type="email"
+                            id="email"
+                            formControlName="email">
+
+                        @if (perfilForm.controls.identificacao.controls.email.touched
+                            && perfilForm.controls.identificacao.controls.email.invalid){
+                            <span class="mensagem-erro">
+                                Informe um e-mail válido.
+                            </span>
+                        }
+
+                        <span class="texto-auxiliar">
+                            A alteração do e-mail exige uma nova confirmação.
+                        </span>
+                    } @else {
+                        <p>—</p>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label>Tipo de conta</label>
+
+                    <p [class.campo-bloqueado]="editando">
+                        {{ perfilForm.controls.identificacao.controls.tipoPessoa.value === 'fisica'
+                            ? 'Pessoa Física'
+                            : 'Pessoa Jurídica' }}
+
+                        @if (editando){
+                            <img src="/icons/perfil/cadeado.svg" alt="Campo não editável">
+                        }
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="painel" formGroupName="endereco">
+
+            <div class="cabecalho-painel">
+                <img src="/icons/perfil/localizacao.svg" alt="">
+                <h3>Endereço de coleta</h3>
+            </div>
+
+            <div class="campos-perfil">
+
+                <div class="campo-formulario">
+                    <label for="cep">
+                        CEP
+                        @if (editando){
+                            <span class="obrigatorio">*</span>
+                        }
+                    </label>
+
+                    @if (editando){
+                        <input type="text"
+                            id="cep"
+                            formControlName="cep"
+                            inputmode="numeric"
+                            maxlength="9"
+                            placeholder="00000-000">
+
+                        @if (perfilForm.controls.endereco.controls.cep.touched
+                            && perfilForm.controls.endereco.controls.cep.invalid){
+                            <span class="mensagem-erro">
+                                Informe um CEP válido.
+                            </span>
+                        }
+                    } @else {
+                        <p>—</p>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="rua">
+                        Rua
+                        @if (editando){
+                            <span class="obrigatorio">*</span>
+                        }
+                    </label>
+
+                    @if (editando){
+                        <input type="text"
+                            id="rua"
+                            formControlName="rua">
+
+                        @if (perfilForm.controls.endereco.controls.rua.touched
+                            && perfilForm.controls.endereco.controls.rua.invalid){
+                            <span class="mensagem-erro">
+                                Informe a rua.
+                            </span>
+                        }
+                    } @else {
+                        <p>—</p>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="numero">
+                        Número
+                        @if (editando){
+                            <span class="obrigatorio">*</span>
+                        }
+                    </label>
+
+                    @if (editando){
+                        <input type="text"
+                            id="numero"
+                            formControlName="numero">
+
+                        @if (perfilForm.controls.endereco.controls.numero.touched
+                            && perfilForm.controls.endereco.controls.numero.invalid){
+                            <span class="mensagem-erro">
+                                Informe o número.
+                            </span>
+                        }
+                    } @else {
+                        <p>—</p>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="bairro">
+                        Bairro
+                        @if (editando){
+                            <span class="obrigatorio">*</span>
+                        }
+                    </label>
+
+                    @if (editando){
+                        <input type="text"
+                            id="bairro"
+                            formControlName="bairro">
+
+                        @if (perfilForm.controls.endereco.controls.bairro.touched
+                            && perfilForm.controls.endereco.controls.bairro.invalid){
+                            <span class="mensagem-erro">
+                                Informe o bairro.
+                            </span>
+                        }
+                    } @else {
+                        <p>—</p>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="cidade">
+                        Cidade
+                        @if (editando){
+                            <span class="obrigatorio">*</span>
+                        }
+                    </label>
+
+                    @if (editando){
+                        <input type="text"
+                            id="cidade"
+                            formControlName="cidade">
+
+                        @if (perfilForm.controls.endereco.controls.cidade.touched
+                            && perfilForm.controls.endereco.controls.cidade.invalid){
+                            <span class="mensagem-erro">
+                                Informe a cidade.
+                            </span>
+                        }
+                    } @else {
+                        <p>—</p>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="uf">
+                        Estado
+                        @if (editando){
+                            <span class="obrigatorio">*</span>
+                        }
+                    </label>
+
+                    @if (editando){
+                        <select id="uf" formControlName="uf">
+                            <option value="">Selecione</option>
+
+                            @for (estado of estados; track estado){
+                                <option [value]="estado">{{ estado }}</option>
+                            }
+                        </select>
+
+                        @if (perfilForm.controls.endereco.controls.uf.touched
+                            && perfilForm.controls.endereco.controls.uf.invalid){
+                            <span class="mensagem-erro">
+                                Selecione o estado.
+                            </span>
+                        }
+                    } @else {
+                        <p>—</p>
+                    }
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="complemento">Complemento</label>
+
+                    @if (editando){
+                        <input type="text"
+                            id="complemento"
+                            formControlName="complemento">
+                    } @else {
+                        <p>—</p>
+                    }
+                </div>
+
+            </div>
+        </section>
+
+    </form>
+
+    <section class="painel">
+
+        <div class="cabecalho-painel">
+            <img src="/icons/perfil/senha.svg" alt="">
+            <h3>Segurança</h3>
+        </div>
+
+        <div class="seguranca">
+            <div class="informacao-seguranca">
+                <h4>Senha de acesso</h4>
+            </div>
+
+            <button type="button"
+                class="btn-secundario"
+                [disabled]="editando"
+                (click)="modalSenhaAberto = true">
+                Alterar senha
+            </button>
+        </div>
+
+    </section>
+
+</div>
+
+@if (modalDescarteAberto){
+    <div class="modal-overlay">
+        <div class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-descarte">
+
+            <h2 id="titulo-descarte">Descartar alterações?</h2>
+
+            <p>As alterações realizadas ainda não foram salvas.
+                Deseja descartá-las?</p>
+
+            <div class="acoes">
+                <button type="button"
+                    class="btn-secundario"
+                    (click)="modalDescarteAberto = false">
+                    Continuar editando
+                </button>
+
+                <button type="button"
+                    class="btn-primario"
+                    (click)="descartarAlteracoes()">
+                    Descartar
+                </button>
+            </div>
+
+        </div>
+    </div>
+}
+
+@if (modalEmailAberto){
+    <app-confirmacao-de-email
+        (fechar)="modalEmailAberto = false">
+    </app-confirmacao-de-email>
+}
+
+@if (modalSenhaAberto){
+    <app-alterar-senha
+        (fechar)="modalSenhaAberto = false" />
+}

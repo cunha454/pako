@@ -1,0 +1,123 @@
+<div class="modal-overlay">
+
+    <div class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-alterar-senha">
+
+        <div class="cabecalho-modal">
+            <h2 id="titulo-alterar-senha">Alterar senha</h2>
+            <p>Informe sua senha atual e defina uma nova senha de acesso.</p>
+        </div>
+
+        <form [formGroup]="alterarSenhaForm"
+            class="alterar-senha-form"
+            (ngSubmit)="alterarSenha()">
+
+            <div class="campo-formulario">
+                <label>
+                    Senha atual <span class="obrigatorio">*</span>
+                </label>
+
+                <app-campo-de-senha
+                    [controle]="alterarSenhaForm.controls.senhaAtual" />
+
+                @if (alterarSenhaForm.controls.senhaAtual.hasError('required')
+                && alterarSenhaForm.controls.senhaAtual.touched){
+                    <span class="mensagem-erro">
+                        Senha atual necessária
+                    </span>
+                }
+            </div>
+
+            <div class="campo-formulario">
+                <label>
+                    Nova senha <span class="obrigatorio">*</span>
+                </label>
+
+                <app-campo-de-senha
+                    [controle]="alterarSenhaForm.controls.senha" />
+
+                @if (alterarSenhaForm.controls.senha.hasError('required')
+                && alterarSenhaForm.controls.senha.touched){
+                    <span class="mensagem-erro">
+                        Nova senha necessária
+                    </span>
+                }
+
+                <div class="requisitos-senha">
+                    <span class="titulo-requisitos">
+                        Sua senha deve conter:
+                    </span>
+
+                    @for (requisito of [
+                        {erro: 'minimoCaracteres', texto: 'Pelo menos 8 caracteres'},
+                        {erro: 'letraMaiuscula', texto: 'Uma letra maiúscula'},
+                        {erro: 'letraMinuscula', texto: 'Uma letra minúscula'},
+                        {erro: 'numero', texto: 'Pelo menos um número'},
+                        {erro: 'simbolos', texto: 'Pelo menos um caractere especial'}
+                    ]; track requisito.erro){
+
+                        <div class="requisito"
+                            [class.atendido]="alterarSenhaForm.controls.senha.value
+                            && !alterarSenhaForm.controls.senha.hasError(requisito.erro)">
+
+                            <img
+                                [src]="alterarSenhaForm.controls.senha.value
+                                && !alterarSenhaForm.controls.senha.hasError(requisito.erro)
+                                ? '/icons/certo.svg'
+                                : '/icons/circulo.svg'"
+                                alt="">
+
+                            <span>{{ requisito.texto }}</span>
+
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="confirmar-nova-senha">
+                    Confirmar nova senha <span class="obrigatorio">*</span>
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmar-nova-senha"
+                    formControlName="confirmarSenha"
+                    autocomplete="new-password"
+                    placeholder="Digite novamente sua senha">
+
+                @if (alterarSenhaForm.controls.confirmarSenha.hasError('required')
+                && alterarSenhaForm.controls.confirmarSenha.touched){
+                    <span class="mensagem-erro">
+                        Confirmação de senha necessária
+                    </span>
+                } @else if (alterarSenhaForm.hasError('senhaNaoCompativel')
+                && alterarSenhaForm.controls.confirmarSenha.dirty){
+                    <span class="mensagem-erro">
+                        As senhas digitadas não são idênticas
+                    </span>
+                }
+            </div>
+
+            <div class="acoes">
+                <button
+                    type="button"
+                    class="btn-secundario"
+                    (click)="fechar.emit()">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primario">
+                    Alterar senha
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
