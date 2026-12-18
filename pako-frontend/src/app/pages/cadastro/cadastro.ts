@@ -20,6 +20,14 @@ export class Cadastro {
   etapaAtual = 1;
   modalEmailAberto = false;
 
+    estados = [
+    'AC', 'AL', 'AP', 'AM', 'BA', 'CE',
+    'DF', 'ES', 'GO', 'MA', 'MT', 'MS',
+    'MG', 'PA', 'PB', 'PR', 'PE', 'PI',
+    'RJ', 'RN', 'RS', 'RO', 'RR', 'SC',
+    'SP', 'SE', 'TO'
+  ];
+
   proximaEtapa(){ 
     const etapas = [
       this.cadastroForm.controls.identificacao,
@@ -29,11 +37,11 @@ export class Cadastro {
 
     const etapaAtual = etapas[this.etapaAtual-1];
 
-    /*etapaAtual.markAllAsTouched();
+    etapaAtual.markAllAsTouched();
 
     if (etapaAtual.invalid){
       return;
-    }*/ 
+    }
 
     if (this.etapaAtual < 3){
       this.etapaAtual = this.etapaAtual + 1;

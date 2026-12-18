@@ -316,12 +316,13 @@
                         Estado <span class="obrigatorio">*</span>
                     </label>
 
-                    <input
-                        type="text"
-                        id="uf"
-                        formControlName="uf"
-                        placeholder="Ex.: SC"
-                        maxlength="2">
+                    <select id="uf" formControlName="uf">
+                        <option value="">Selecione</option>
+
+                        @for (estado of estados; track estado){
+                            <option [value]="estado">{{ estado }}</option>
+                        }
+                    </select>
 
                     @if (cadastroForm.controls.endereco.controls.uf.hasError('required')
                     && cadastroForm.controls.endereco.controls.uf.touched) {
