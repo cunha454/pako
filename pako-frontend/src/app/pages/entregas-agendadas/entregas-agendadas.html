@@ -1,0 +1,106 @@
+<div class="entregas-agendadas">
+
+    <div class="cabecalho-formulario">
+        <h2>Entregas agendadas</h2>
+    </div>
+
+    <form class="painel filtros" [formGroup]="entregasAgendadasForm">
+
+        <div class="cabecalho-filtros">
+            <h3>Filtros de pesquisa</h3>
+
+            <button
+                type="button"
+                class="btn-limpar"
+                (click)="limparFiltros()">
+                Limpar filtros
+            </button>
+        </div>
+
+        <div class="campo-formulario">
+            <label for="codigo-ou-cliente">Buscar encomenda</label>
+
+            <div class="campo-pesquisa">
+                <img src="/icons/entregas-agendadas/pesquisa.svg" alt="">
+
+                <input
+                    type="text"
+                    id="codigo-ou-cliente"
+                    formControlName="codigoOuCliente"
+                    placeholder="Código do pedido ou nome do cliente">
+            </div>
+        </div>
+
+        <div class="linha-secundaria">
+
+            <div class="campo-formulario">
+                <label for="status">Status da entrega</label>
+
+                <select id="status" formControlName="status">
+                    <option value="">Todos os status</option>
+                    <option value="cliente">Aguardando cliente</option>
+                    <option value="coleta">Aguardando coleta</option>
+                    <option value="transporte">Em transporte</option>
+                </select>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="ordenacao">Ordenar por</label>
+
+                <select id="ordenacao" formControlName="ordenacao">
+                    <option value="coleta-mais-proxima">Coleta mais próxima</option>
+                    <option value="coleta-mais-distante">Coleta mais distante</option>
+                    <option value="recebimento-mais-proximo">Recebimento mais próximo</option>
+                    <option value="recebimento-mais-distante">Recebimento mais distante</option>
+                    <option value="pedido-mais-recente">Pedido mais recente</option>
+                    <option value="pedido-mais-antigo">Pedido mais antigo</option>
+                    <option value="cliente-a-z">Cliente (A-Z)</option>
+                    <option value="cliente-z-a">Cliente (Z-A)</option>
+                </select>
+            </div>
+
+        </div>
+
+    </form>
+
+    <div class="cabecalho-tabela">
+        <h3>Encomendas</h3>
+        <span><!-- implementar no futuro --></span>
+    </div>
+
+    <div class="container-tabela">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Status</th>
+                    <th>Recebimento</th>
+                    <th>Coleta prevista</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <!-- implementar no futuro -->
+            </tbody>
+        </table>
+
+    </div>
+
+    @if (modalCancelamentoAberto){
+        <app-cancelar-encomenda (fechar)="modalCancelamentoAberto = false" />
+    }
+
+    @if (modalAvaliarAberto){
+        <app-avaliar-entrega (fechar)="modalAvaliarAberto = false" />
+    }
+
+    @if (modalVerAvaliacao){
+        <app-ver-avaliacao (fechar)="modalVerAvaliacao = false"/>
+    }
+
+    @if (modalInformacoesPacote){
+        <app-informacoes-pacote (fechar)="modalInformacoesPacote = false"/>
+    }
+</div>

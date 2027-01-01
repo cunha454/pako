@@ -1,0 +1,172 @@
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.simular-frete-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.cabecalho-formulario,
+.titulo-secao {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cabecalho-formulario h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.cabecalho-formulario p,
+.titulo-secao p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #78827B;
+}
+
+.titulo-secao h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.secao-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dimensoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.campo-formulario {
+    min-width: 0;
+}
+
+.campo-medida {
+    position: relative;
+    width: 100%;
+}
+
+.campo-medida input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+.campo-medida span {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    color: #78827B;
+    pointer-events: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.divisor {
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.btns {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.btns .btn-secundario {
+    flex: 1;
+}
+
+.btns .btn-primario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: 3;
+}
+
+.btn-primario img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.painel-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dados-resultado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.item-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.item-resultado span {
+    font-size: 0.85rem;
+    color: #78827B;
+}
+
+.item-resultado strong {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+.item-resultado + .item-resultado {
+    border-left: 1px solid var(--cor-borda);
+    padding-left: 16px;
+}
+
+@media (max-width: 480px) {
+    form {
+        padding: 16px;
+    }
+
+    .simular-frete-form {
+        gap: 20px;
+    }
+
+    .dimensoes {
+        gap: 12px;
+    }
+
+    .btns {
+        gap: 8px;
+    }
+}
